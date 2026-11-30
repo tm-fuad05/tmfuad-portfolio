@@ -18,10 +18,10 @@ export const projectCards: ProjectCard[] = [
   {
     id: 2,
     image: [
-      "/images/fitrack/cover.png",
-      "/images/fitrack/1.png",
-      "/images/fitrack/2.png",
-      "/images/fitrack/3.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042039/olm1fcuhjlt0r5ocuzs6.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042004/yj7k4wxkrfuivad4q7x4.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042004/oqjyypsqefiuucduglx6.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042004/miptoyd3clh8yyezr4jx.png",
     ],
     title: "FitRack",
     description:
@@ -55,10 +55,10 @@ export const projectCards: ProjectCard[] = [
   {
     id: 3,
     image: [
-      "/images/pastportals/cover.png",
-      "/images/pastportals/1.png",
-      "/images/pastportals/2.png",
-      "/images/pastportals/3.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042055/v0qet0jl4dvarnekkkte.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042051/nws2epcfyfxavot7vh0i.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042044/pogkwxlq92hvpqjoncuh.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042044/hkerqxyqem17ypejtllg.png",
     ],
     title: "PastPortals",
     description:
@@ -84,10 +84,10 @@ export const projectCards: ProjectCard[] = [
   {
     id: 4,
     image: [
-      "/images/logiclab/cover.png",
-      "/images/logiclab/1.png",
-      "/images/logiclab/2.png",
-      "/images/logiclab/3.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042065/uljcutn731i77lrhpr4g.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042045/kifx1xfntmdbrx6vbsyy.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042046/tsn1ttjfvfgtyx75cxru.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042046/d7nxvaofbxf7wwuis7wx.png",
     ],
     title: "LogicLab.",
     description:
@@ -112,10 +112,10 @@ export const projectCards: ProjectCard[] = [
   {
     id: 5,
     image: [
-      "/images/devtech/cover.png",
-      "/images/devtech/1.png",
-      "/images/devtech/2.png",
-      "/images/devtech/3.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042134/hygj6frxegckox4bseb6.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042068/cihtscif6jab1dk1qofr.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042071/wkmxobbpkjsaxkucqrbp.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042068/vahfjj3es0qnlrryzmxq.png",
     ],
     title: "DevTech Ltd.",
     description:
@@ -140,10 +140,10 @@ export const projectCards: ProjectCard[] = [
   {
     id: 6,
     image: [
-      "/images/lingobingo/cover.png",
-      "/images/lingobingo/1.png",
-      "/images/lingobingo/2.png",
-      "/images/lingobingo/3.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042159/al23jpsejjc69n41dhf7.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042139/fxbsrgorrzrwtznskq9v.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042137/sbapcecq3cv1ao76bb3b.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042138/s779ai7gyensfrtge5xq.png",
     ],
     title: "Lingo Bingo",
     description:
@@ -168,10 +168,10 @@ export const projectCards: ProjectCard[] = [
   {
     id: 7,
     image: [
-      "/images/visorix/cover.png",
-      "/images/visorix/1.png",
-      "/images/visorix/2.png",
-      "/images/visorix/3.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042145/wpx1bbcplq3tas76g67j.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042145/gvz4lvimkqcmz0vumgob.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042141/zrgcne6tzhugnmvvaztn.png",
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042140/rgwt59kbgmds2kmk0nmy.png",
     ],
     title: "Visorix",
     description:
