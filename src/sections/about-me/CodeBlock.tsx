@@ -57,10 +57,10 @@ export default function CodeBlock({
     >
       <div
         onClick={handleIdeClick}
-        className={`relative group p-px  bg-linear-to-b from-white/20 via-primary/30 to-purple-500/20 shadow-[0_0_30px_rgba(30,144,255,0.12)] transition-shadow duration-300 h-full cursor-pointer ${
+        className={`relative group p-px  bg-linear-to-b from-white/20 via-primary/30 to-purple-500/20 shadow-md shadow-primary/10 transition-shadow duration-300 h-full cursor-pointer ${
           isIdeActive
-            ? "shadow-[0_0_50px_rgba(30,144,255,0.2)]"
-            : "hover:shadow-[0_0_50px_rgba(30,144,255,0.2)]"
+            ? "shadow-lg shadow-primary/20"
+            : "hover:shadow-lg hover:shadow-primary/20"
         }`}
       >
         <div className="relative w-full h-full -[23px] bg-[#12131a]/95 backdrop-blur-md overflow-hidden font-geistMono flex flex-col justify-between">

@@ -8,12 +8,12 @@ export const logos: Logo[] = [
   {
     logo: "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796041072/zfdju3khn0mnuik3mbap.png",
     name: "Javascript",
-    category: ["Frontend", "Backend"],
+    category: "Frontend",
   },
   {
     logo: "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796041100/wyjjrnhdlflagfybkfps.png",
     name: "Typescript",
-    category: ["Frontend", "Backend"],
+    category: "Frontend",
   },
   {
     logo: "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796041090/lvtp8q4gracie8xzntei.png",
@@ -125,9 +125,9 @@ export const logos: Logo[] = [
     name: "Render",
     category: "Tools",
   },
-  {
-    logo: "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796041081/ajmmas04dljhlpkku8u4.webp",
-    name: "Netlify",
-    category: "Tools",
-  },
+  // {
+  //   logo: "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796041081/ajmmas04dljhlpkku8u4.webp",
+  //   name: "Netlify",
+  //   category: "Tools",
+  // },
 ];

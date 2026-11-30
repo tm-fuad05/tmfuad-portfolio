@@ -25,7 +25,7 @@ export default function Tabs({
             onClick={() => setActiveTab(tab)}
             className={`
           relative px-5 py-2.5  text-sm md:text-base font-medium
-          transition-all duration-300 border backdrop-blur-md cursor-pointer
+          transition-colors duration-300 border bg-transparent cursor-pointer
           ${
             isActive
               ? "border-blue-500/50 text-white shadow-[0_0_10px_rgba(37,99,235,0.3)]"

@@ -22,8 +22,8 @@ export default function TabContent({
           initial={{ opacity: 0, x: 20, filter: "blur(6px)" }}
           animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
           exit={{ opacity: 0, x: -20, filter: "blur(6px)" }}
-          transition={{ duration: 0.35, ease: "easeInOut" }}
-          className="relative  bg-[#16161e]/90 border border-white/10 p-6 sm:p-8 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden"
+          transition={{ duration: 0.15, ease: "easeInOut" }}
+          className="relative  bg-[#16161e]/95 border border-white/10 p-6 sm:p-8 shadow-lg overflow-hidden"
         >
           {/* Background Ambient Glow */}
           <div className="absolute -top-20 -right-20 size-48 bg-primary/15  blur-3xl pointer-events-none" />
