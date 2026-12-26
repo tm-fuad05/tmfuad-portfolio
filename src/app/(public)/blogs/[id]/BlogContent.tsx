@@ -72,7 +72,7 @@ export default function BlogContent({
             <img
               src={image}
               alt={activeTitle || "Blog cover"}
-              className="w-full aspect-[16/10] lg:aspect-[4/3] object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-400"
+              className="w-full aspect-[16/10] lg:aspect-[4/3] object-cover"
             />
           </div>
         </div>

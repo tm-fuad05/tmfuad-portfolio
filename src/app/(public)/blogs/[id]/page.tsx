@@ -4,6 +4,7 @@ import Navbar from "@/layout/Navbar";
 import Footer from "@/layout/Footer";
 import { ArrowLeft } from "lucide-react";
 import BlogContent from "./BlogContent";
+import BlogCards from "@/sections/blog/BlogCards";
 import { getBlogById, getBlogs } from "@/data/blogsData";
 
 export async function generateMetadata({
@@ -93,30 +94,7 @@ export default async function BlogDetails({
             <h2 className="font-bricolage font-extrabold text-[clamp(26px,3.5vw,42px)] leading-none tracking-[-0.03em] mb-8">
               More Articles
             </h2>
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-6">
-              {otherBlogs.map((item) => {
-                const title = item.titleE || item.title || item.titleB;
-                return (
-                  <Link
-                    key={item._id}
-                    href={`/blogs/${item._id}`}
-                    className="flex flex-col h-full p-3 rounded-[28px] bg-white text-black font-bricolage font-semibold text-[19px] leading-[1.3] hover:-translate-y-1.5 transition-transform duration-300 group"
-                  >
-                    <img
-                      src={item.image}
-                      alt={title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full aspect-[16/8] object-cover rounded-[18px] grayscale group-hover:grayscale-0 transition-[filter] duration-300"
-                    />
-                    <span className="py-[18px] px-2.5 flex-1">{title}</span>
-                    <span className="border-t border-[#ddd] pt-3.5 pb-1 px-2.5 font-instrument font-semibold text-sm">
-                      Read article &nbsp;↗
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
+            <BlogCards blogs={otherBlogs} />
           </section>
         )}
       </div>

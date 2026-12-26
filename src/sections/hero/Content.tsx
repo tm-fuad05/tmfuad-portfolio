@@ -28,7 +28,7 @@ export default function Content() {
         </p>
       </div>
 
-      <h1 className="font-bricolage font-extrabold text-[clamp(34px,6.2vw,88px)] leading-none tracking-[-0.04em] text-white my-4 md:my-5">
+      <h1 className="font-bricolage font-extrabold text-[clamp(42px,10.5vw,88px)] leading-none tracking-[-0.04em] text-white my-4 md:my-5">
         Hi, I’m Tanvir
         <br />
         Mahmud{" "}
