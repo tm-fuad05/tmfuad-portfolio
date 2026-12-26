@@ -19,11 +19,11 @@ export default function Content() {
     >
       <div className="flex flex-wrap items-center gap-2">
         <p className="inline-flex items-center gap-2.5 border border-[#333] rounded-full px-3.5 py-1 md:px-4 md:py-1.5 text-[12px] md:text-[15px] text-white">
-          <span className="w-2 h-2 rounded-full bg-white shrink-0" />
+          <span className="w-2 h-2 rounded-full bg-white shrink-0 animate-pulse" />
           Open to new projects
         </p>
         <p className="inline-flex items-center gap-2.5 border border-[#333] rounded-full px-3.5 py-1 md:px-4 md:py-1.5 text-[12px] md:text-[15px] text-white">
-          <span className="w-2 h-2 rounded-full bg-white shrink-0" />
+          <span className="w-2 h-2 rounded-full bg-white shrink-0 animate-pulse" />
           2+ Years of Building
         </p>
       </div>
