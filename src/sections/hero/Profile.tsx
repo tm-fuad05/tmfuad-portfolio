@@ -18,11 +18,7 @@ export default function Profile() {
       className="relative group w-full max-w-[420px] md:max-w-[500px] aspect-[4/5] md:h-[min(calc(100svh-170px),620px)] md:w-auto mx-auto md:mx-0 md:mr-[18px] cursor-pointer lg:cursor-default"
     >
       <div
-        className={`absolute inset-0 border border-[#555] rounded-[28px] transition-transform duration-400 pointer-events-none ${
-          active
-            ? "translate-x-0 translate-y-0"
-            : "translate-x-2.5 translate-y-2.5 md:translate-x-[18px] md:translate-y-[18px] group-hover:translate-x-0 group-hover:translate-y-0"
-        }`}
+        className="absolute inset-0 border border-[#555] rounded-[28px] translate-x-2.5 translate-y-2.5 md:translate-x-[18px] md:translate-y-[18px] lg:group-hover:translate-x-0 lg:group-hover:translate-y-0 transition-transform duration-400 pointer-events-none"
       />
       <div className="relative w-full h-full rounded-[28px] overflow-hidden border border-[#2a2a2a] bg-gradient-to-b from-[#1c1c1c] to-[#0a0a0a]">
         <Image
