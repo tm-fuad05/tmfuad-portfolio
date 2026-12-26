@@ -1,18 +1,33 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
 export default function Picture() {
   const [active, setActive] = useState(false);
+  const ref = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setActive(entry.isIntersecting);
+      },
+      { threshold: 0.5 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <motion.figure
+      ref={ref}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ amount: 0.5 }}
-      onViewportEnter={() => setActive(true)}
-      onViewportLeave={() => setActive(false)}
+      viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6 }}
       onClick={() => setActive((prev) => !prev)}
       className="relative rounded-[28px] overflow-hidden aspect-[3/4] max-w-[440px] w-full justify-self-center group cursor-pointer lg:cursor-default"
