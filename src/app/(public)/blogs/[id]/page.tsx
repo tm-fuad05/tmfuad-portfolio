@@ -63,9 +63,18 @@ export default async function BlogDetails({
           </div>
 
           <div className="border-y border-[#333] py-3.5 mb-8 flex flex-wrap items-center justify-between gap-4 text-sm text-[#aaa]">
-            <span className="font-semibold text-white">
-              Tanvir Mahmud Fuad
-            </span>
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-full overflow-hidden border border-[#444] shrink-0">
+                <img
+                  src="/images/aboutme.jpeg"
+                  alt="Tanvir Mahmud Fuad"
+                  className="w-full h-full object-cover object-top scale-125"
+                />
+              </div>
+              <span className="font-semibold text-white">
+                Tanvir Mahmud Fuad
+              </span>
+            </div>
             <span>{formattedDate}</span>
           </div>
 

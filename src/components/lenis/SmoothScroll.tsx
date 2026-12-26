@@ -1,7 +1,21 @@
 "use client";
 
-import { ReactLenis } from "lenis/react";
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { ReactLenis, useLenis } from "lenis/react";
 import AnchorScroll from "./AnchorScroll";
+
+function ScrollReset() {
+  const pathname = usePathname();
+  const lenis = useLenis();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    lenis?.scrollTo(0, { immediate: true });
+  }, [pathname, lenis]);
+
+  return null;
+}
 
 export default function SmoothScroll({
   children,
@@ -19,6 +33,7 @@ export default function SmoothScroll({
         anchors: false,
       }}
     >
+      <ScrollReset />
       <AnchorScroll />
       {children}
     </ReactLenis>
