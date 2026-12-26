@@ -196,23 +196,23 @@ export default function CodeBlock() {
           <i className="hidden sm:inline-block w-[11px] h-[11px] rounded-full bg-[#555]" />
           <i className="hidden sm:inline-block w-[11px] h-[11px] rounded-full bg-[#555]" />
 
-          <div className="flex items-center gap-1 sm:ml-3">
+          <div className="flex items-center gap-1.5 sm:ml-3">
             <button
               onClick={() => setActiveTab("profile")}
-              className={`font-mono text-[11px] sm:text-[13px] px-2.5 sm:px-3 py-1 rounded-full transition-colors cursor-pointer ${
+              className={`font-mono text-[11px] sm:text-[13px] px-2.5 sm:px-3 py-1 rounded-full border transition-colors cursor-pointer ${
                 activeTab === "profile"
-                  ? "bg-white text-black font-semibold"
-                  : "text-[#888] hover:text-white"
+                  ? "bg-white text-black border-white font-semibold"
+                  : "text-[#aaa] border-[#333] hover:text-white hover:border-[#666]"
               }`}
             >
               profile.ts
             </button>
             <button
               onClick={() => setActiveTab("expertise")}
-              className={`font-mono text-[11px] sm:text-[13px] px-2.5 sm:px-3 py-1 rounded-full transition-colors cursor-pointer ${
+              className={`font-mono text-[11px] sm:text-[13px] px-2.5 sm:px-3 py-1 rounded-full border transition-colors cursor-pointer ${
                 activeTab === "expertise"
-                  ? "bg-white text-black font-semibold"
-                  : "text-[#888] hover:text-white"
+                  ? "bg-white text-black border-white font-semibold"
+                  : "text-[#aaa] border-[#333] hover:text-white hover:border-[#666]"
               }`}
             >
               expertise.ts

@@ -52,7 +52,7 @@ const Projects = () => {
                   alt={project.title}
                   loading="lazy"
                   decoding="async"
-                  className="w-full aspect-[2/1] object-cover rounded-[18px]"
+                  className="w-full aspect-video object-contain rounded-[18px]"
                 />
               </button>
 
@@ -105,31 +105,37 @@ const Projects = () => {
                 )}
               </ul>
 
-              <div
-                onClick={(e) => e.stopPropagation()}
-                className={`grid gap-2 pt-3 mt-auto border-t border-[#888]/40 ${
-                  project.githubServer ? "grid-cols-2" : "grid-cols-1"
-                }`}
-              >
-                <a
-                  href={project.githubClient}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border border-[#444] rounded-full py-[11px] px-1.5 text-center font-semibold text-sm hover:bg-white hover:text-black hover:border-white transition-colors duration-250"
+              {(project.githubClient || project.githubServer) && (
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className={`grid gap-2 pt-3 mt-auto border-t border-[#888]/40 ${
+                    project.githubClient && project.githubServer
+                      ? "grid-cols-2"
+                      : "grid-cols-1"
+                  }`}
                 >
-                  &lt;/&gt; Client code
-                </a>
-                {project.githubServer && (
-                  <a
-                    href={project.githubServer}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="border border-[#444] rounded-full py-[11px] px-1.5 text-center font-semibold text-sm hover:bg-white hover:text-black hover:border-white transition-colors duration-250"
-                  >
-                    &lt;/&gt; Server code
-                  </a>
-                )}
-              </div>
+                  {project.githubClient && (
+                    <a
+                      href={project.githubClient}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="border border-[#444] rounded-full py-[11px] px-1.5 text-center font-semibold text-sm hover:bg-white hover:text-black hover:border-white transition-colors duration-250"
+                    >
+                      &lt;/&gt; Client code
+                    </a>
+                  )}
+                  {project.githubServer && (
+                    <a
+                      href={project.githubServer}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="border border-[#444] rounded-full py-[11px] px-1.5 text-center font-semibold text-sm hover:bg-white hover:text-black hover:border-white transition-colors duration-250"
+                    >
+                      &lt;/&gt; Server code
+                    </a>
+                  )}
+                </div>
+              )}
             </article>
           );
         })}
@@ -216,14 +222,16 @@ const Projects = () => {
               >
                 Live Site ↗
               </a>
-              <a
-                href={selectedProject.githubClient}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border border-[#444] text-white rounded-full px-6 py-2.5 text-sm font-semibold hover:bg-white hover:text-black transition-colors"
-              >
-                &lt;/&gt; Client code
-              </a>
+              {selectedProject.githubClient && (
+                <a
+                  href={selectedProject.githubClient}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border border-[#444] text-white rounded-full px-6 py-2.5 text-sm font-semibold hover:bg-white hover:text-black transition-colors"
+                >
+                  &lt;/&gt; Client code
+                </a>
+              )}
               {selectedProject.githubServer && (
                 <a
                   href={selectedProject.githubServer}
