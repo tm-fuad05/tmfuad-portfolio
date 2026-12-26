@@ -1,10 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/layout/Navbar";
 import Footer from "@/layout/Footer";
-import ScrollToUp from "@/components/shared/ScrollToUp";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import BlogContent from "./BlogContent";
 import { getBlogById, getBlogs } from "@/data/blogsData";
 
@@ -17,9 +15,7 @@ export async function generateMetadata({
   const blog = await getBlogById(id);
 
   if (!blog) {
-    return {
-      title: "Blog Not Found",
-    };
+    return { title: "Blog Not Found" };
   }
 
   return {
@@ -42,86 +38,81 @@ export default async function BlogDetails({
   }
 
   const otherBlogs = blogs.filter((b) => b._id !== id).slice(0, 3);
+  const formattedDate = blog.createdAt
+    ? new Date(blog.createdAt).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      })
+    : "Featured Article";
 
   return (
-    <main className="min-h-screen bg-[#020617] text-white flex flex-col justify-between">
+    <main className="min-h-screen bg-black text-white flex flex-col justify-between">
       <Navbar />
 
-      <div className="flex-1 pt-28 sm:pt-36 pb-20">
-        <article className="w-full max-w-7xl lg:max-w-4xl px-6 lg:px-8 mx-auto font-hind">
-          {/*  TOP BREADCRUMB & BACK BUTTON */}
-          <div className="flex items-center justify-between gap-4 mb-8">
+      <div className="flex-1 pt-10 md:pt-16 pb-20 px-[6vw] xl:px-[max(6vw,calc(50vw-620px))]">
+        <article className="w-full font-hind">
+          <div className="mb-8">
             <Link
               href="/blogs"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-400 hover:text-primary transition-colors group"
+              className="inline-flex items-center gap-2 border border-[#333] rounded-full px-5 py-2 text-sm font-semibold text-white hover:bg-white hover:text-black transition-all duration-250 group"
             >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
               <span>Back to all articles</span>
             </Link>
           </div>
 
-          {/*  */}
+          <div className="border-y border-[#333] py-3.5 mb-8 flex flex-wrap items-center justify-between gap-4 text-sm text-[#aaa]">
+            <span className="font-semibold text-white">
+              Tanvir Mahmud Fuad
+            </span>
+            <span>{formattedDate}</span>
+          </div>
+
           <BlogContent
+            title={blog.title}
             titleB={blog.titleB}
             titleE={blog.titleE}
-            title={blog.titleE}
             image={blog.image}
             descriptionB={blog.descriptionBangla}
             descriptionE={blog.descriptionEnglish}
           />
-
-          {/*  SHARE & FOOTNOTE */}
-          <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span className="text-xs font-mono text-slate-400">
-              Published on <span className="text-white">portfolio/blog</span>
-            </span>
-            <Link
-              href="/blogs"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-primary/50 text-white text-xs font-semibold tracking-wider uppercase transition-colors"
-            >
-              <span>Explore More Articles</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          {/*  MORE ARTICLES / NEXT READS */}
-          <div className="mt-20 pt-10 border-t border-white/10">
-            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-8">
-              Read Next
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {otherBlogs.map((other) => (
-                <Link
-                  key={other._id}
-                  href={`/blogs/${other._id}`}
-                  className="group flex flex-col bg-[#0a0f1d] border border-white/10 hover:border-primary/50 overflow-hidden transition-all duration-300"
-                >
-                  <div className="relative w-full h-40 bg-slate-950 overflow-hidden">
-                    <Image
-                      src={other.image}
-                      alt={other.titleE || other.title || "Blog article"}
-                      fill
-                      priority
-                      className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-4 flex flex-col justify-between grow space-y-2">
-                    <h4 className="text-sm font-bold text-white line-clamp-2 group-hover:text-primary transition-colors">
-                      {other.titleE || other.title}
-                    </h4>
-                    <span className="text-xs text-primary font-semibold flex items-center gap-1 pt-1">
-                      Read article &rarr;
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
         </article>
+
+        {otherBlogs.length > 0 && (
+          <section className="mt-20 pt-14 border-t border-[#222]">
+            <h2 className="font-bricolage font-extrabold text-[clamp(26px,3.5vw,42px)] leading-none tracking-[-0.03em] mb-8">
+              More Articles
+            </h2>
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-6">
+              {otherBlogs.map((item) => {
+                const title = item.titleE || item.title || item.titleB;
+                return (
+                  <Link
+                    key={item._id}
+                    href={`/blogs/${item._id}`}
+                    className="flex flex-col h-full p-3 rounded-[28px] bg-white text-black font-bricolage font-semibold text-[19px] leading-[1.3] hover:-translate-y-1.5 transition-transform duration-300 group"
+                  >
+                    <img
+                      src={item.image}
+                      alt={title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full aspect-[16/8] object-cover rounded-[18px] grayscale group-hover:grayscale-0 transition-[filter] duration-300"
+                    />
+                    <span className="py-[18px] px-2.5 flex-1">{title}</span>
+                    <span className="border-t border-[#ddd] pt-3.5 pb-1 px-2.5 font-instrument font-semibold text-sm">
+                      Read article &nbsp;↗
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
       </div>
 
       <Footer />
-      <ScrollToUp />
     </main>
   );
 }

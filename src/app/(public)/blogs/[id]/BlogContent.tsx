@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -21,19 +20,23 @@ export default function BlogContent({
 }) {
   const [language, setLanguage] = useState<"bangla" | "english">("english");
 
+  const activeTitle =
+    language === "bangla" ? titleB || title : titleE || title;
+  const activeDescription =
+    language === "bangla" ? descriptionB || "" : descriptionE || "";
+
   return (
-    <>
-      {/* 1. TOP ACTION BAR WITH CLEARLY VISIBLE LANGUAGE SWITCHER */}
-      <div className="flex items-center justify-between gap-4 mb-4">
-        {/* TRANSLATE / LANGUAGE BUTTON */}
-        <div className="inline-flex items-center bg-slate-900 border border-white/20 rounded-full p-0.75 shadow-xl">
+    <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-8 lg:gap-12 items-start">
+      {/* Left Column: Language Switcher, Title & Content */}
+      <div className="min-w-0 order-2 lg:order-1">
+        <div className="inline-flex items-center border border-[#333] rounded-full p-1 mb-6 bg-[#0a0a0a]">
           <button
             type="button"
             onClick={() => setLanguage("english")}
-            className={`px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all cursor-pointer active:scale-95 ${
+            className={`px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-colors cursor-pointer ${
               language === "english"
-                ? "bg-primary text-white font-bold shadow-lg"
-                : "text-slate-400 hover:text-white"
+                ? "bg-white text-black"
+                : "text-[#999] hover:text-white"
             }`}
           >
             English
@@ -41,112 +44,39 @@ export default function BlogContent({
           <button
             type="button"
             onClick={() => setLanguage("bangla")}
-            className={`px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all cursor-pointer active:scale-95 ${
+            className={`px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-colors cursor-pointer ${
               language === "bangla"
-                ? "bg-primary text-white font-bold shadow-lg"
-                : "text-slate-400 hover:text-white"
+                ? "bg-white text-black"
+                : "text-[#999] hover:text-white"
             }`}
           >
             বাংলা
           </button>
         </div>
+
+        <h1 className="font-bricolage font-extrabold text-[clamp(28px,4vw,48px)] text-white leading-[1.12] tracking-[-0.03em] mb-8">
+          {activeTitle}
+        </h1>
+
+        <div className="prose prose-invert prose-lg max-w-none text-[#ccc] leading-relaxed prose-headings:font-bricolage prose-headings:text-white prose-a:text-white prose-strong:text-white prose-code:text-white prose-pre:bg-[#0a0a0a] prose-pre:border prose-pre:border-[#2a2a2a] prose-pre:rounded-[18px]">
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+            {activeDescription}
+          </ReactMarkdown>
+        </div>
       </div>
 
-      {/* 2. MAIN ARTICLE TITLE */}
-      <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-white leading-[1.18] tracking-tight mb-6 pb-5 border-b border-white/10">
-        {language === "bangla" ? titleB || title : titleE || title}
-      </h1>
-
-      {/* HERO FEATURED IMAGE */}
+      {/* Right Column: Featured Image */}
       {image && (
-        <div className="relative w-full overflow-hidden rounded-xl border border-white/10 shadow-2xl bg-slate-950 mb-12">
-          <Image
-            src={image}
-            alt={title || "Blog cover image"}
-            width={1200}
-            height={800}
-            priority
-            className="w-full h-auto object-contain filter brightness-105"
-          />
-          {/* Ambient vignette */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/30 via-transparent to-transparent pointer-events-none" />
+        <div className="order-1 lg:order-2 lg:sticky lg:top-8">
+          <div className="rounded-[28px] overflow-hidden border border-[#2a2a2a] bg-[#0a0a0a] group">
+            <img
+              src={image}
+              alt={activeTitle || "Blog cover"}
+              className="w-full aspect-[16/10] lg:aspect-[4/3] object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-400"
+            />
+          </div>
         </div>
       )}
-
-      {/* MAIN ARTICLE CONTENT BODY */}
-      <div className={"text-base sm:text-lg leading-relaxed space-y-6"}>
-        {(language === "bangla" ? descriptionB : descriptionE) ? (
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
-            components={{
-              h1: ({ ...props }) => (
-                <h1
-                  className="text-2xl sm:text-3xl font-extrabold text-white mt-8 mb-4 border-b border-white/10 pb-2"
-                  {...props}
-                />
-              ),
-              h2: ({ ...props }) => (
-                <h2
-                  className="text-xl sm:text-2xl font-bold text-white mt-8 mb-3"
-                  {...props}
-                />
-              ),
-              h3: ({ ...props }) => (
-                <h3
-                  className="text-lg sm:text-xl font-semibold text-white  mt-6 mb-2"
-                  {...props}
-                />
-              ),
-              h4: ({ ...props }) => (
-                <h4
-                  className="text-base sm:text-lg font-semibold text-slate-100 mt-4 mb-2"
-                  {...props}
-                />
-              ),
-              p: ({ ...props }) => <p className="text-slate-200!" {...props} />,
-
-              ul: ({ ...props }) => (
-                <ul
-                  className="list-disc list-inside space-y-2 mb-5 pl-2 text-slate-200"
-                  {...props}
-                />
-              ),
-              ol: ({ ...props }) => (
-                <ol
-                  className="list-decimal list-inside space-y-2 mb-5 pl-2 text-slate-200"
-                  {...props}
-                />
-              ),
-              li: ({ ...props }) => (
-                <li className="text-slate-200 leading-relaxed" {...props} />
-              ),
-              blockquote: ({ ...props }) => (
-                <blockquote
-                  className="border-l-4 border-primary pl-4 py-2 my-5 bg-white/5 rounded-r-lg italic text-slate-300"
-                  {...props}
-                />
-              ),
-              hr: ({ ...props }) => (
-                <hr className=" border-white/13" {...props} />
-              ),
-              code: ({ ...props }) => (
-                <code
-                  className="bg-slate-900 border border-white/10 text-red-400/80 px-1.5 py-0.5 font-mono text-sm rounded-md!"
-                  {...props}
-                />
-              ),
-            }}
-          >
-            {language === "bangla" ? descriptionB : descriptionE}
-          </ReactMarkdown>
-        ) : (
-          <div className="py-12 text-center text-slate-400">
-            <p>
-              Full article content is currently being prepared for this post.
-            </p>
-          </div>
-        )}
-      </div>
-    </>
+    </div>
   );
 }
