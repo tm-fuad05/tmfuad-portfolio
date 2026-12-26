@@ -16,6 +16,47 @@ export interface ProjectCard {
 
 export const projectCards: ProjectCard[] = [
   {
+    id: 1,
+    image: [
+      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1798325037/frhiocfqrgtrsbokzwep.png",
+    ],
+    title: "EWU Innovators",
+    description:
+      "Official full-stack platform for EWU Innovators—East West University's student-led tech and research community. Built with a Next.js App Router frontend and NestJS + PostgreSQL backend, it combines interactive 3D visuals, member and project showcases, technical blogs, moderation queues, and an RBAC dashboard.",
+    keyHighlights: [
+      "Role-based dashboard for Admins, Team Leads, and Members with invite-only onboarding and public sign-up disabled.",
+      "Interactive 3D hero and tech-stack visuals powered by Three.js and GSAP with responsive motion.",
+      "Secure session auth via Better Auth with httpOnly cookies, Zod schema validation, email OTP verification, and password reset.",
+      "Rich Markdown editor and sanitized renderer for projects, hackathon achievements, and engineering blogs.",
+      "Redis Cache-Aside reads, API rate limiting, on-demand ISR revalidation, and dynamic SEO (sitemap.xml & robots.txt).",
+      "Multi-stage approval workflows with Cloudinary media pipelines and Resend/Zoho Mail transactional notifications.",
+    ],
+    problemItSolves:
+      "Student tech communities often scatter projects, achievements, and articles across chats and spreadsheets with weak verification, unvalidated payloads, or slow publishing. EWU Innovators centralizes public credibility, editorial review, and squad operations in one system.",
+    howIdeaStarted:
+      "As East West University builders shipped more projects and contest entries, we wanted a dedicated home pairing high-craft 3D storytelling with strict backend guardrails—where leads validate submissions, cache hot reads, and publish without manual redeploys.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "Better Auth",
+      "Zod",
+      "Cloudinary",
+      "Resend",
+      "TanStack Query",
+      "Tailwind CSS",
+      "Three.js",
+      "GSAP",
+    ],
+    date: "26-DEC-2026",
+    live: "https://ewuinnovators.com/",
+    githubClient: "",
+    githubServer: "",
+  },
+  {
     id: 2,
     image: [
       "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042039/olm1fcuhjlt0r5ocuzs6.png",
@@ -164,34 +205,5 @@ export const projectCards: ProjectCard[] = [
     date: "20-AUG-2024",
     live: "https://lingo-bingo-seven.vercel.app/",
     githubClient: "https://github.com/tm-fuad05/Lingo-Bingo",
-  },
-  {
-    id: 7,
-    image: [
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042145/wpx1bbcplq3tas76g67j.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042145/gvz4lvimkqcmz0vumgob.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042141/zrgcne6tzhugnmvvaztn.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042140/rgwt59kbgmds2kmk0nmy.png",
-    ],
-    title: "Visorix",
-    description:
-      "The Visa Navigator is a comprehensive web application designed to simplify the process of checking visa requirements, applying for visas, and tracking visa applications.",
-    keyHighlights: [
-      "Visa requirement lookup & eligibility criteria search.",
-      "Online visa application submission and status tracking dashboard.",
-      "Full CRUD operations for managing global visa listings.",
-      "Secure Google & Email/Password authentication.",
-      "Real-time alert notifications for status changes.",
-      "Protected user dashboard for managing applications.",
-    ],
-    problemItSolves:
-      "Navigating visa requirements and application statuses across different countries is often confusing and tedious. Visorix consolidates visa details, requirements, and application tracking in one place.",
-    howIdeaStarted:
-      "Travelers often face confusion regarding visa requirements and application updates. Visorix was created to provide a streamlined, user-friendly portal for exploring international visa policies and tracking applications.",
-    tags: ["React", "Express", "MongoDB", "Firebase"],
-    date: "29-OCT-2024",
-    live: "https://visorix.vercel.app/",
-    githubClient: "https://github.com/tm-fuad05/visorix-client",
-    githubServer: "https://github.com/tm-fuad05/visorix-server",
   },
 ];
