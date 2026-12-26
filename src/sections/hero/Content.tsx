@@ -1,95 +1,78 @@
-/* eslint-disable react/no-unescaped-entities */
-import ButtonSecondary from "@/components/shared/ButtonSecondary";
+"use client";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { IoMdCloudDownload } from "react-icons/io";
-import { MdRocketLaunch } from "react-icons/md";
-import { RiReactjsFill } from "react-icons/ri";
-import { Typewriter } from "react-simple-typewriter";
-import { SocialIcon } from "./Hero";
 
-export default function Content({
-  socialIcons,
-}: {
-  socialIcons: SocialIcon[];
-}) {
-  // Download Resume
-  const handlePDFDownload = () => {
-    const link = document.createElement("a");
-    link.href = "/tmfuad_resume.pdf";
-    link.download = "tmfuad_resume";
-    link.click();
-    document.body.removeChild(link);
-  };
+const socialLinks = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/tmfuad05/" },
+  { label: "X", href: "https://x.com/tm_rounded05" },
+  { label: "Facebook", href: "https://www.facebook.com/tmfuad05" },
+  { label: "GitHub", href: "https://github.com/tm-rounded05" },
+];
+
+export default function Content() {
   return (
     <motion.div
-      className="flex flex-col items-center md:items-start gap-3 md:w-7/12"
-      initial={{ x: -200, opacity: 0 }}
-      animate={{ x: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
+      initial={{ opacity: 0, y: 36 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
+      className="min-w-0"
     >
-      <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-        <h5 className="text-slate-100 font-medium text-sm xs:text-[15px] md:text-lg lg:text-xl text-center md:text-left">
-          Hello, I'm Md. Tanvir Mahmud
-          <span className="bg-linear-to-r from-secondary backdrop-blur text-white py-px pl-2 pr-3 ml-1 inline-block">
-            Fuad
-          </span>
-        </h5>
-        <RiReactjsFill
-          className=" text-[#61DBFB] animate-[spin_4s_linear_infinite] shrink-0"
-          size={28}
-        />
+      <div className="flex flex-wrap items-center gap-2">
+        <p className="inline-flex items-center gap-2.5 border border-[#333] rounded-full px-3.5 py-1 md:px-4 md:py-1.5 text-[12px] md:text-[15px] text-white">
+          <span className="w-2 h-2 rounded-full bg-white shrink-0" />
+          Open to new projects
+        </p>
+        <p className="inline-flex items-center gap-2.5 border border-[#333] rounded-full px-3.5 py-1 md:px-4 md:py-1.5 text-[12px] md:text-[15px] text-white">
+          <span className="w-2 h-2 rounded-full bg-white shrink-0" />
+          Coding for 2 years
+        </p>
       </div>
-      {/* Title */}
-      <div className="w-full">
-        <h1 className="bg-clip-text text-transparent bg-linear-to-b from-neutral-200 to-neutral-500 bg-opacity-50 capitalize text-center md:text-left font-extrabold text-3xl md:text-5xl lg:text-7xl min-h-18 md:min-h-25 lg:min-h-36">
-          <Typewriter
-            words={[
-              "Software Developer",
-              "Next.js, TS, Postgres & MERN",
-              "REST API & Secure Auth",
-            ]}
-            loop={0}
-            typeSpeed={40}
-            deleteSpeed={40}
-            delaySpeed={1500}
-          />
-        </h1>
-      </div>
-      <p className="text-slate-300! text-sm lg:text-[16px] text-center md:text-left ">
+
+      <h1 className="font-bricolage font-extrabold text-[clamp(34px,6.2vw,88px)] leading-none tracking-[-0.04em] text-white my-4 md:my-5">
+        Hi, I’m Tanvir
+        <br />
+        Mahmud Fuad.
+      </h1>
+
+      <h3 className="font-bricolage font-semibold text-[#999] text-[clamp(18px,3.2vh,32px)] leading-tight">
+        Next.Js, TS, Postgres &amp; MERN
+      </h3>
+
+      <p className="text-[#bbb] text-[15.5px] md:text-[clamp(17px,2.5vh,21px)] leading-relaxed max-w-[620px] mt-3 md:mt-4">
         I develop high-performance, secure, and user-friendly applications with
         a focus on clean architecture and seamless functionality. Dedicated to
         building innovative solutions that enhance user experiences and drive
         efficiency.
       </p>
 
-      {/* Social Links */}
-      <div className="flex gap-2 text-primary">
-        {socialIcons.map((i, idx) => (
+      <div className="flex flex-wrap items-center gap-2.5 mt-5 md:mt-6">
+        <Link
+          href="#projects"
+          className="inline-block border border-white bg-white text-black rounded-full px-6 py-2.5 md:px-7 md:py-3 text-[15px] md:text-[17px] font-semibold hover:bg-black hover:text-white hover:-translate-y-0.5 transition-all duration-250"
+        >
+          View Projects
+        </Link>
+        <a
+          href="/tmfuad_resume.pdf"
+          download="Tanvir-Mahmud-Fuad-Resume.pdf"
+          className="inline-block border border-white text-white rounded-full px-6 py-2.5 md:px-7 md:py-3 text-[15px] md:text-[17px] font-semibold hover:bg-white hover:text-black hover:-translate-y-0.5 transition-all duration-250"
+        >
+          Download Resume
+        </a>
+      </div>
+
+      <div className="flex flex-wrap gap-5 mt-6 md:mt-7 font-semibold text-[15px] md:text-[17px] text-white">
+        {socialLinks.map((item) => (
           <a
-            key={idx}
-            href={i.link}
+            key={item.label}
+            href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center p-1.5 text-xl md:text-2xl bg-transparent border border-blue-500 text-blue-500 shadow-[0_0_3px_var(--primary)] hover:border-blue-400 hover:text-white hover:shadow-[0_0_10px_var(--primary)] hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
+            className="hover:opacity-70 transition-opacity"
           >
-            {i.icon}
+            {item.label}
           </a>
         ))}
-      </div>
-      {/* Button */}
-      <div className="flex gap-3 mt-5">
-        <button
-          onClick={handlePDFDownload}
-          className=" bg-linear-to-r from-secondary to-transparent text-white hover:bg-linear-to-r hover:from-secondary hover:to-primary transition duration-300  px-4 py-2 font-semibold  cursor-pointer flex items-center gap-2"
-        >
-          <IoMdCloudDownload /> Resume
-        </button>
-        <Link href="#projects">
-          <ButtonSecondary>
-            <MdRocketLaunch /> view projects
-          </ButtonSecondary>
-        </Link>
       </div>
     </motion.div>
   );

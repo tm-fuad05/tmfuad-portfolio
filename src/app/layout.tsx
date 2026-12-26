@@ -1,19 +1,33 @@
 import type { Metadata } from "next";
-import { Oxanium, Geist_Mono, Hind_Siliguri } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Instrument_Sans,
+  Fraunces,
+  Hind_Siliguri,
+} from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/lenis/SmoothScroll";
 import TanStackProvider from "@/provider/TanStackProvider";
 
-const oxanium = Oxanium({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-oxanium",
+  weight: ["600", "800"],
+  variable: "--font-bricolage",
 });
-const geist_mono = Geist_Mono({
+
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-geistMono",
+  weight: ["400", "600"],
+  variable: "--font-instrument",
 });
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
+});
+
 const hind_siliguri = Hind_Siliguri({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
@@ -104,7 +118,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${oxanium.variable} ${geist_mono.variable} ${hind_siliguri.variable}`}
+        className={`${bricolage.variable} ${instrument.variable} ${fraunces.variable} ${hind_siliguri.variable} bg-black text-white antialiased`}
       >
         <TanStackProvider>
           <SmoothScroll>{children}</SmoothScroll>
