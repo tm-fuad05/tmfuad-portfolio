@@ -27,7 +27,7 @@ export default function Profile() {
       <div className="relative w-full h-full rounded-tl-[140px] rounded-br-[140px] rounded-tr-[28px] rounded-bl-[28px] p-3 border border-[#555] bg-[#0a0a0a]">
         <div className="relative w-full h-full rounded-tl-[130px] rounded-br-[130px] rounded-tr-[18px] rounded-bl-[18px] overflow-hidden bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.1),transparent_65%)]">
           <Image
-            src="/images/me.png?v=2"
+            src="/images/me-new.png"
             alt="Tanvir Mahmud Fuad"
             fill
             priority

@@ -72,8 +72,8 @@ export default function Content() {
           View Projects
         </Link>
         <a
-          href="/tmfuad_resume.pdf"
-          download="Tanvir-Mahmud-Fuad-Resume.pdf"
+          href="/Tanvir-Mahmud-Fuad-Resume.pdf"
+          download="tmfuad_resume.pdf"
           className="inline-block border border-white text-white rounded-full px-6 py-2.5 md:px-7 md:py-3 text-[15px] md:text-[17px] font-semibold hover:bg-white hover:text-black hover:-translate-y-0.5 transition-all duration-250"
         >
           Download Resume
