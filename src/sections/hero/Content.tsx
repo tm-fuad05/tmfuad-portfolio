@@ -31,7 +31,27 @@ export default function Content() {
       <h1 className="font-bricolage font-extrabold text-[clamp(34px,6.2vw,88px)] leading-none tracking-[-0.04em] text-white my-4 md:my-5">
         Hi, I’m Tanvir
         <br />
-        Mahmud Fuad.
+        Mahmud{" "}
+        <span className="relative inline-block">
+          Fuad.
+          <svg
+            viewBox="0 0 200 18"
+            fill="none"
+            aria-hidden="true"
+            className="absolute -bottom-2 left-0 w-full h-3 md:h-4 text-white"
+            preserveAspectRatio="none"
+          >
+            <motion.path
+              d="M3 14C55 3 145 3 197 12"
+              stroke="currentColor"
+              strokeWidth="4"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
+            />
+          </svg>
+        </span>
       </h1>
 
       <h3 className="font-bricolage font-semibold text-[#999] text-[clamp(18px,3.2vh,32px)] leading-tight">

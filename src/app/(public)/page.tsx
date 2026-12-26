@@ -12,7 +12,7 @@ import Blog from "@/sections/blog/Blog";
 export default function Home() {
   return (
     <>
-      <div className="flex flex-col gap-30 lg:gap-55">
+      <div className="flex flex-col gap-30">
         <div>
           <Navbar />
           <Hero />
