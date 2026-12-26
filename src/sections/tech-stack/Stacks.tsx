@@ -1,63 +1,41 @@
-import Image from "next/image";
+"use client";
+import { motion } from "framer-motion";
 import { Logo } from "@/data/techStackData";
 
-export default function Stacks({
-  activeTab,
-  activeLogo,
-  logos,
-  handleLogoClick,
-}: {
-  activeTab: string;
-  activeLogo: string | null;
+interface StacksProps {
   logos: Logo[];
-  handleLogoClick: (name: string) => void;
-}) {
+  activeTab: string;
+}
+
+export default function Stacks({ logos, activeTab }: StacksProps) {
   const filteredLogos =
     activeTab === "All"
       ? logos
-      : logos.filter((logo) =>
-          Array.isArray(logo.category)
-            ? logo.category.includes(activeTab)
-            : logo.category === activeTab,
+      : logos.filter((item) =>
+          Array.isArray(item.category)
+            ? item.category.includes(activeTab)
+            : item.category === activeTab
         );
 
   return (
-    <div className="py-5 grid grid-cols-2 md:grid-cols-5 lg:grid-cols-8 gap-4">
-      {filteredLogos.map((logo) => (
-        <div
-          key={`${activeTab}-${logo.name}`}
-          className={`relative group flex flex-col items-center justify-center w-35 md:w-35 py-6  border border-white/10 bg-transparent transition-[translate,transform,background-color,border-color,box-shadow] duration-300 ease-out hover:bg-white/[0.03] hover:border-primary/40 hover:-translate-y-2 shadow-sm hover:shadow-lg hover:shadow-primary/15 overflow-hidden animate-in slide-in-from-bottom-5 fade-in ${
-            activeLogo === logo.name &&
-            "bg-primary/5 -translate-y-2 shadow-lg shadow-primary/15"
-          }`}
-          onClick={() => handleLogoClick(logo.name)}
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(128px,1fr))] gap-3">
+      {filteredLogos.map((item, idx) => (
+        <motion.div
+          key={item.name}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.4, delay: (idx % 8) * 0.05 }}
+          className="border border-[#2a2a2a] rounded-[28px] py-[18px] px-1.5 text-center text-[13px] text-white bg-black hover:border-white hover:bg-[#151515] hover:-translate-y-1.5 transition-all duration-300 group"
         >
-          {/* Background Glow on Hover */}
-          <div
-            className={`absolute -inset-px bg-linear-to-b from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500  ${activeLogo === logo.name && "opacity-100"}`}
+          <img
+            src={item.logo}
+            alt={item.name}
+            loading="lazy"
+            className="w-[54px] h-[54px] object-contain mx-auto mb-2 mix-blend-screen grayscale group-hover:grayscale-0 transition-all duration-300"
           />
-
-          {/* Logo Container */}
-          <figure className="relative w-12 h-12 md:w-10 md:h-10 z-10 pointer-events-none">
-            <Image
-              fill
-              sizes="48px"
-              className="object-contain filter group-hover:scale-110 transition-transform duration-500 ease-in-out"
-              src={logo.logo}
-              alt={logo.name}
-            />
-          </figure>
-
-          {/* Text Style */}
-          <p className="z-10 mt-4 text-center text-xs md:text-sm font-semibold tracking-wide text-paragraph group-hover:text-white transition-colors duration-300 pointer-events-none">
-            {logo.name.toUpperCase()}
-          </p>
-
-          {/* Bottom Accent Line */}
-          <div
-            className={`absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-1 bg-primary  group-hover:w-full transition-all duration-500 ${activeLogo === logo.name && "w-full"}`}
-          />
-        </div>
+          <span>{item.name}</span>
+        </motion.div>
       ))}
     </div>
   );

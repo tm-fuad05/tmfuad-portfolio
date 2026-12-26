@@ -1,51 +1,39 @@
 "use client";
-import { motion } from "framer-motion";
 import { Logo } from "@/data/techStackData";
 
-export default function Tabs({
-  logos,
-  activeTab,
-  setActiveTab,
-}: {
+interface TabsProps {
   logos: Logo[];
   activeTab: string;
-  setActiveTab(tab: string): void;
-}) {
-  const tabList: string[] = [
-    "All",
-    ...new Set(logos?.flatMap((logo) => logo.category)),
-  ];
+  setActiveTab: (tab: string) => void;
+}
+
+const categories = [
+  "All",
+  "Frontend",
+  "Backend",
+  "Database",
+  "ODM & ORM",
+  "Authentication",
+  "State & Validation",
+  "Tools",
+];
+
+export default function Tabs({ activeTab, setActiveTab }: TabsProps) {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-      {tabList.map((tab) => {
-        const isActive = activeTab === tab;
+    <div className="flex flex-wrap gap-2 mb-7">
+      {categories.map((cat) => {
+        const isSelected = activeTab === cat;
         return (
           <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`
-          relative px-5 py-2.5  text-sm md:text-base font-medium
-          transition-colors duration-300 border bg-transparent cursor-pointer
-          ${
-            isActive
-              ? "border-blue-500/50 text-white shadow-[0_0_10px_rgba(37,99,235,0.3)]"
-              : "border-white/10  text-paragraph hover:bg-slate-900/40 hover:border-white/20"
-          }
-        `}
+            key={cat}
+            onClick={() => setActiveTab(cat)}
+            className={`rounded-full px-[18px] py-2 text-sm font-semibold border border-white transition-all duration-250 cursor-pointer ${
+              isSelected
+                ? "bg-white text-black"
+                : "bg-transparent text-white hover:bg-white hover:text-black hover:-translate-y-0.5"
+            }`}
           >
-            {/* Active linear Background */}
-            {isActive && (
-              <motion.div
-                layoutId="active-pill"
-                className="absolute -inset-px  bg-linear-to-br from-primary to-secondary  shadow-lg shadow-blue-500/20"
-                transition={{ duration: 0.5 }}
-              />
-            )}
-
-            {/* Glossy Overlay (Static or Hover) */}
-            <div className="absolute -inset-px  bg-linear-to-tr from-white/10 to-transparent opacity-50 pointer-events-none" />
-
-            <span className="relative z-10">{tab}</span>
+            {cat}
           </button>
         );
       })}

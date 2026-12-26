@@ -1,64 +1,36 @@
 "use client";
-import SectionTitle from "@/components/shared/SectionTitle";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import Tabs from "@/sections/tech-stack/Tabs";
-import { useState, useEffect } from "react";
-import Stacks from "./Stacks";
 import { logos } from "@/data/techStackData";
+import Tabs from "./Tabs";
+import Stacks from "./Stacks";
 
 const TechStack = () => {
   const [activeTab, setActiveTab] = useState("All");
-  const [activeLogo, setActiveLogo] = useState<string | null>(null);
-
-  // Function Call when resize window
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 1024) {
-        setActiveLogo(null);
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const handleLogoClick = (name: string) => {
-    if (typeof window !== "undefined" && window.innerWidth < 1024) {
-      setActiveLogo((prev) => (prev === name ? null : name));
-    }
-  };
 
   return (
-    <section id="tech-stack" className="scroll-mt-0">
-      <div className="w-full max-w-7xl mx-auto px-6 lg:px-8">
-        <SectionTitle
-          title={"Tech Stack"}
-          subtitle={
-            "A snapshot of the technologies I use to build robust and modern web applications."
-          }
-        />
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="section flex flex-col items-center lg:items-start"
-        >
-          {/* Tabs */}
-          <Tabs
-            logos={logos}
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
-          />
-          {/* Stacks Component */}
-          <Stacks
-            logos={logos}
-            activeLogo={activeLogo}
-            activeTab={activeTab}
-            handleLogoClick={handleLogoClick}
-          />
-        </motion.div>
-      </div>
+    <section
+      id="tech"
+      className="bg-black text-white py-[70px] md:py-[100px] px-[6vw] xl:px-[max(6vw,calc(50vw-620px))]"
+    >
+      <motion.header
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.6 }}
+        className="mb-8"
+      >
+        <h2 className="font-bricolage font-extrabold text-[clamp(32px,4.4vw,60px)] leading-none tracking-[-0.03em]">
+          Tech Stack
+        </h2>
+        <p className="opacity-65 max-w-[520px] text-lg mt-2">
+          A snapshot of the technologies I use to build robust and modern web
+          applications.
+        </p>
+      </motion.header>
+
+      <Tabs logos={logos} activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Stacks logos={logos} activeTab={activeTab} />
     </section>
   );
 };
