@@ -1,9 +1,6 @@
 "use client";
-import ButtonPrimary from "@/components/shared/ButtonPrimary";
-import { ArrowUpRight, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import BlogCard from "@/app/(public)/blogs/components/BlogCard";
 
 export interface BlogItem {
   _id?: string;
@@ -17,56 +14,47 @@ export interface BlogItem {
 
 export default function BlogCards({ blogs }: { blogs: BlogItem[] }) {
   return (
-    <div className="relative w-full overflow-hidden max-h-[960px] sm:max-h-[960px] md:max-h-[720px] lg:max-h-[480px]">
-      {/* BLOG GRID */}
-      <motion.div
-        initial={{ opacity: 0, y: 35 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 w-full pb-10"
-      >
-        {blogs?.map((item, index) => {
-          // Cards under the bottom overlay (4th card onwards, i.e. index >= 3) cannot be clicked
-          const isUnderOverlay = index >= 3;
+    <>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-6">
+        {blogs.map((item, idx) => {
+          const title = item.titleE || item.title || item.titleB;
+          const href = item._id ? `/blogs/${item._id}` : "/blogs";
 
           return (
-            <BlogCard
-              key={item._id}
-              item={item}
-              index={index}
-              disabled={isUnderOverlay}
-            />
+            <motion.div
+              key={item._id || idx}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.35 }}
+            >
+              <Link
+                href={href}
+                className="flex flex-col h-full p-3 rounded-[28px] bg-white text-black font-bricolage font-semibold text-[19px] md:text-[21px] leading-[1.3] hover:-translate-y-1.5 transition-transform duration-300 group will-change-transform"
+              >
+                <img
+                  src={item.image}
+                  alt={title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full aspect-[16/8] object-cover rounded-[18px] grayscale group-hover:grayscale-0 transition-[filter] duration-300"
+                />
+                <span className="py-[18px] px-2.5 flex-1">{title}</span>
+                <span className="border-t border-[#ddd] pt-3.5 pb-1 px-2.5 font-instrument font-semibold text-sm">
+                  Read article &nbsp;↗
+                </span>
+              </Link>
+            </motion.div>
           );
         })}
-      </motion.div>
+      </div>
 
-      {/* SOLID FADE OVERLAY: COVERS SUBSEQUENT CARDS + CENTERED BUTTON */}
-      {blogs?.length > 3 ? (
-        <div
-          className={`absolute inset-x-0 bottom-0 h-44 sm:h-52 md:h-56 lg:h-60 bg-gradient-to-t from-background via-background/95 to-transparent flex flex-col items-center justify-end pb-6 sm:pb-8 z-30 pointer-events-none`}
-        >
-          <div className="pointer-events-auto shadow-2xl">
-            <Link href="/blogs">
-              <ButtonPrimary>
-                <BookOpen size={16} />
-                <span>See All Blogs</span>
-                <ArrowUpRight size={16} />
-              </ButtonPrimary>
-            </Link>
-          </div>
-        </div>
-      ) : (
-        <div className="w-fit mx-auto">
-          <Link href="/blogs">
-            <ButtonPrimary>
-              <BookOpen size={16} />
-              <span>See All Blogs</span>
-              <ArrowUpRight size={16} />
-            </ButtonPrimary>
-          </Link>
-        </div>
-      )}
-    </div>
+      <Link
+        href="/blogs"
+        className="inline-block border border-white text-white rounded-full px-[26px] py-3 mt-7 text-[15px] font-semibold hover:bg-white hover:text-black hover:-translate-y-0.5 transition-all duration-250"
+      >
+        See All Blogs
+      </Link>
+    </>
   );
 }
