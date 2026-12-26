@@ -17,13 +17,13 @@ export default function Content() {
       transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
       className="min-w-0"
     >
-      <div className="flex flex-wrap items-center gap-2">
-        <p className="inline-flex items-center gap-2.5 border border-[#333] rounded-full px-3.5 py-1 md:px-4 md:py-1.5 text-[12px] md:text-[15px] text-white">
-          <span className="w-2 h-2 rounded-full bg-white shrink-0 animate-pulse" />
+      <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2">
+        <p className="inline-flex items-center gap-1.5 sm:gap-2.5 border border-[#333] rounded-full px-2.5 py-1 md:px-4 md:py-1.5 text-[11px] sm:text-[13px] md:text-[15px] text-white whitespace-nowrap">
+          <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-white shrink-0 animate-pulse" />
           Open to new projects
         </p>
-        <p className="inline-flex items-center gap-2.5 border border-[#333] rounded-full px-3.5 py-1 md:px-4 md:py-1.5 text-[12px] md:text-[15px] text-white">
-          <span className="w-2 h-2 rounded-full bg-white shrink-0 animate-pulse" />
+        <p className="inline-flex items-center gap-1.5 sm:gap-2.5 border border-[#333] rounded-full px-2.5 py-1 md:px-4 md:py-1.5 text-[11px] sm:text-[13px] md:text-[15px] text-white whitespace-nowrap">
+          <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-white shrink-0 animate-pulse" />
           2+ Years of Building
         </p>
       </div>
