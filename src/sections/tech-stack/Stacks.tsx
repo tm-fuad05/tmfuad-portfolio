@@ -21,11 +21,10 @@ export default function Stacks({ logos, activeTab }: StacksProps) {
     <div className="grid grid-cols-[repeat(auto-fill,minmax(128px,1fr))] gap-3">
       {filteredLogos.map((item, idx) => (
         <motion.div
-          key={item.name}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.4, delay: (idx % 8) * 0.05 }}
+          key={`${activeTab}-${item.name}`}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: (idx % 8) * 0.04 }}
           className="border border-[#2a2a2a] rounded-[28px] py-[18px] px-1.5 text-center text-[13px] text-white bg-black hover:border-white hover:bg-[#151515] hover:-translate-y-1.5 transition-all duration-300 group"
         >
           <img

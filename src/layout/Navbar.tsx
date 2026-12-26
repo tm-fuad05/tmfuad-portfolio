@@ -40,7 +40,7 @@ const Navbar = () => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const id = entry.target.id;
-            if (id === "home" || id === "contact") {
+            if (id === "home") {
               setActive("");
             } else if (id === "tech-stack") {
               setActive("tech");
@@ -58,8 +58,30 @@ const Navbar = () => {
       if (el) observer.observe(el);
     });
 
-    return () => observer.disconnect();
+    const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
+    const el = document.getElementById(id);
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  return () => observer.disconnect();
   }, []);
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
+    const el = document.getElementById(id);
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
     <nav
@@ -67,7 +89,8 @@ const Navbar = () => {
       className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+14px)] left-1/2 -translate-x-1/2 z-50 w-[calc(100%-20px)] max-w-[480px] md:w-max md:max-w-[96vw] flex flex-nowrap items-center justify-center gap-0 md:gap-1 p-[5px] md:p-2 bg-black/90 border border-[#555] rounded-[30px] md:rounded-[40px] backdrop-blur-md"
     >
       <Link
-        href="/#home"
+        href="/"
+        onClick={(e) => handleNavClick(e, "home")}
         aria-label="Home"
         className="hidden md:grid place-items-center relative bg-white rounded-full w-[56px] h-[56px] mr-[22px] shrink-0 after:content-[''] after:absolute after:-right-[14px] after:top-3 after:bottom-3 after:w-px after:bg-[#666]"
       >
@@ -80,15 +103,27 @@ const Navbar = () => {
         />
       </Link>
 
-      <div className="relative flex items-center flex-1 md:flex-none">
+      <div className="relative flex items-center flex-[5_1_0%] md:flex-none">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = active === item.id;
-          return (
+          const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
+    const el = document.getElementById(id);
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  return (
             <Link
               key={item.id}
-              href={`/#${item.id}`}
-              className={`relative z-10 flex flex-col items-center justify-center gap-0.5 h-[50px] md:h-[52px] flex-1 md:flex-none md:min-w-[72px] px-0 md:px-2.5 text-[10px] md:text-[11px] rounded-[25px] md:rounded-[26px] transition-colors ${
+              href="/"
+              onClick={(e) => handleNavClick(e, item.id)}
+              className={`relative z-10 flex flex-col items-center justify-center gap-0.5 h-[50px] md:h-[52px] flex-[1_1_0%] md:flex-none md:min-w-[72px] px-0 md:px-2.5 text-[10px] md:text-[11px] rounded-[25px] md:rounded-[26px] transition-colors ${
                 isActive ? "text-black" : "text-white hover:text-white/80"
               }`}
             >
@@ -107,9 +142,19 @@ const Navbar = () => {
       </div>
 
       <Link
-        href="/#contact"
-        className="flex flex-col items-center justify-center gap-0.5 h-[50px] md:h-[52px] flex-1 md:flex-none md:min-w-[72px] px-0 md:px-2.5 text-[10px] md:text-[11px] rounded-[25px] md:rounded-[26px] text-white hover:bg-white hover:text-black transition-colors"
+        href="/"
+        onClick={(e) => handleNavClick(e, "contact")}
+        className={`relative z-10 flex flex-col items-center justify-center gap-0.5 h-[50px] md:h-[52px] flex-[1_1_0%] md:flex-none md:min-w-[72px] px-0 md:px-2.5 text-[10px] md:text-[11px] rounded-[25px] md:rounded-[26px] transition-colors ${
+          active === "contact" ? "text-black" : "text-white hover:text-white/80"
+        }`}
       >
+        {active === "contact" && (
+          <motion.span
+            layoutId="nav-pill"
+            transition={{ type: "spring", stiffness: 380, damping: 32 }}
+            className="absolute inset-0 bg-white rounded-[25px] md:rounded-[26px] -z-10"
+          />
+        )}
         <Send className="w-5 h-5 stroke-[1.7]" aria-hidden="true" />
         <span className="max-[359px]:text-[8.5px]">Contact</span>
       </Link>

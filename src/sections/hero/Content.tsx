@@ -6,7 +6,7 @@ const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/tmfuad05/" },
   { label: "X", href: "https://x.com/tm_rounded05" },
   { label: "Facebook", href: "https://www.facebook.com/tmfuad05" },
-  { label: "GitHub", href: "https://github.com/tm-rounded05" },
+  { label: "GitHub", href: "https://github.com/tm-fuad05" },
 ];
 
 export default function Content() {
@@ -35,14 +35,13 @@ export default function Content() {
       </h1>
 
       <h3 className="font-bricolage font-semibold text-[#999] text-[clamp(18px,3.2vh,32px)] leading-tight">
-        Next.Js, TS, Postgres &amp; MERN
+        Next.js, TypeScript, PostgreSQL &amp; Prisma
       </h3>
 
       <p className="text-[#bbb] text-[15.5px] md:text-[clamp(17px,2.5vh,21px)] leading-relaxed max-w-[620px] mt-3 md:mt-4">
-        I develop high-performance, secure, and user-friendly applications with
-        a focus on clean architecture and seamless functionality. Dedicated to
-        building innovative solutions that enhance user experiences and drive
-        efficiency.
+        I design and build high-performance, type-safe web applications with a
+        strong focus on system design, clean architecture, and scalable backend
+        systems.
       </p>
 
       <div className="flex flex-wrap items-center gap-2.5 mt-5 md:mt-6">

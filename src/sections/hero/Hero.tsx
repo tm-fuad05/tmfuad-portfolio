@@ -14,7 +14,7 @@ export const socialIcons: SocialIcon[] = [
   { link: "https://www.linkedin.com/in/tmfuad05/", icon: <FaLinkedinIn /> },
   { link: "https://x.com/tm_rounded05", icon: <FaXTwitter /> },
   { link: "https://www.facebook.com/tmfuad05", icon: <FaFacebookF /> },
-  { link: "https://github.com/tm-rounded05", icon: <FaGithub /> },
+  { link: "https://github.com/tm-fuad05", icon: <FaGithub /> },
 ];
 
 const Hero = () => {

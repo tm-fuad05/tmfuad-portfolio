@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 const socialLinks = [
-  { label: "GitHub", href: "https://github.com/tm-rounded05" },
+  { label: "GitHub", href: "https://github.com/tm-fuad05" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/tmfuad05/" },
   { label: "X", href: "https://x.com/tm_rounded05" },
   { label: "Facebook", href: "https://www.facebook.com/tmfuad05" },

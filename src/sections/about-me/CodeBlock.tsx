@@ -40,46 +40,24 @@ const profileLines = [
     num: 5,
     content: (
       <>
-        {"  "}stack: [<span className="text-white">&quot;MERN&quot;</span>,{" "}
-        <span className="text-white">&quot;Next.js&quot;</span>,{" "}
-        <span className="text-white">&quot;TypeScript&quot;</span>],
+        {"  "}stack: [<span className="text-white">&quot;Next.js&quot;</span>,{" "}
+        <span className="text-white">&quot;TypeScript&quot;</span>,{" "}
+        <span className="text-white">&quot;PostgreSQL&quot;</span>,{" "}
+        <span className="text-white">&quot;Prisma&quot;</span>,{" "}
+        <span className="text-white">&quot;MERN&quot;</span>],
       </>
     ),
   },
   {
     num: 6,
-    content: <>{"  "}databaseTransition: {"{"}</>,
+    content: (
+      <>
+        {"  "}focus: <span className="text-white">&quot;System Design, Architecture &amp; Scalable Backends&quot;</span>,
+      </>
+    ),
   },
   {
     num: 7,
-    content: (
-      <>
-        {"    "}from: <span className="text-white">&quot;NoSQL (MongoDB)&quot;</span>,
-      </>
-    ),
-  },
-  {
-    num: 8,
-    content: (
-      <>
-        {"    "}to: <span className="text-white">&quot;PostgreSQL with Prisma ORM&quot;</span>
-      </>
-    ),
-  },
-  {
-    num: 9,
-    content: <>{"  }"},</>,
-  },
-  {
-    num: 10,
-    content: (
-      <>
-        {"  "}focus: <span className="text-white">&quot;Type-safe, scalable code &amp; robust backends&quot;</span>,
-      </>
-    ),
-  },
-  {
-    num: 11,
     content: (
       <>
         {"  "}styling: <span className="text-white">&quot;Tailwind CSS&quot;</span>
@@ -87,7 +65,7 @@ const profileLines = [
     ),
   },
   {
-    num: 12,
+    num: 8,
     content: <>{"};"}</>,
   },
 ];
@@ -173,12 +151,8 @@ const rawCodes = {
   name: "Tanvir Mahmud Fuad",
   role: "Software Developer",
   experience: "2 years of coding",
-  stack: ["MERN", "Next.js", "TypeScript"],
-  databaseTransition: {
-    from: "NoSQL (MongoDB)",
-    to: "PostgreSQL with Prisma ORM"
-  },
-  focus: "Type-safe, scalable code & robust backends",
+  stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "MERN"],
+  focus: "System Design, Architecture & Scalable Backends",
   styling: "Tailwind CSS"
 };`,
   expertise: `export const expertise = {
@@ -217,15 +191,15 @@ export default function CodeBlock() {
       </p>
 
       <div className="border border-[#333] rounded-[28px] overflow-hidden bg-[#0a0a0a] text-white">
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-[#222]">
-          <i className="w-[11px] h-[11px] rounded-full bg-white" />
-          <i className="w-[11px] h-[11px] rounded-full bg-[#555]" />
-          <i className="w-[11px] h-[11px] rounded-full bg-[#555]" />
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-3 border-b border-[#222]">
+          <i className="hidden sm:inline-block w-[11px] h-[11px] rounded-full bg-white" />
+          <i className="hidden sm:inline-block w-[11px] h-[11px] rounded-full bg-[#555]" />
+          <i className="hidden sm:inline-block w-[11px] h-[11px] rounded-full bg-[#555]" />
 
-          <div className="flex items-center gap-1 ml-3">
+          <div className="flex items-center gap-1 sm:ml-3">
             <button
               onClick={() => setActiveTab("profile")}
-              className={`font-mono text-[13px] px-3 py-1 rounded-full transition-colors cursor-pointer ${
+              className={`font-mono text-[11px] sm:text-[13px] px-2.5 sm:px-3 py-1 rounded-full transition-colors cursor-pointer ${
                 activeTab === "profile"
                   ? "bg-white text-black font-semibold"
                   : "text-[#888] hover:text-white"
@@ -235,7 +209,7 @@ export default function CodeBlock() {
             </button>
             <button
               onClick={() => setActiveTab("expertise")}
-              className={`font-mono text-[13px] px-3 py-1 rounded-full transition-colors cursor-pointer ${
+              className={`font-mono text-[11px] sm:text-[13px] px-2.5 sm:px-3 py-1 rounded-full transition-colors cursor-pointer ${
                 activeTab === "expertise"
                   ? "bg-white text-black font-semibold"
                   : "text-[#888] hover:text-white"
@@ -247,24 +221,27 @@ export default function CodeBlock() {
 
           <button
             onClick={handleCopy}
-            className="ml-auto border border-white rounded-full px-3.5 py-1 text-[13px] font-semibold bg-transparent text-white hover:bg-white hover:text-black hover:-translate-y-0.5 transition-all cursor-pointer"
+            className="ml-auto border border-white rounded-full px-3 sm:px-3.5 py-1 text-[11px] sm:text-[13px] font-semibold bg-transparent text-white hover:bg-white hover:text-black hover:-translate-y-0.5 transition-all cursor-pointer"
           >
             {copied ? "Copied!" : "Copy"}
           </button>
         </div>
 
-        <small className="block px-4 py-2 text-[#777] text-xs">
+        <small className="block px-3 sm:px-4 py-2 text-[#777] text-xs">
           src › content › {fileName}
         </small>
 
-        <pre className="bg-[#0a0a0a] text-[#bbb] overflow-x-auto text-[13px] py-2.5 font-mono min-h-[265px]">
-          <code className="block w-max min-w-full">
+        <pre className="bg-[#0a0a0a] text-[#bbb] overflow-x-hidden text-[11px] sm:text-[13px] py-2.5 font-mono min-h-[265px] whitespace-pre-wrap break-words">
+          <code className="block w-full">
             {lines.map((line) => (
-              <span key={line.num} className="block pr-4">
-                <span className="inline-block w-[46px] mr-3.5 text-right text-[#555] select-none">
+              <span
+                key={line.num}
+                className="flex items-start pr-3 sm:pr-4"
+              >
+                <span className="shrink-0 w-7 sm:w-[46px] mr-2 sm:mr-3.5 text-right text-[#555] select-none">
                   {line.num}
                 </span>
-                {line.content}
+                <span className="min-w-0 flex-1">{line.content}</span>
               </span>
             ))}
           </code>

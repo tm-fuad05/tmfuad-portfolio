@@ -1,20 +1,27 @@
 "use client";
-import { motion } from "framer-motion";
-import { projectCards } from "@/data/projectData";
+import { useState } from "react";
+import { X } from "lucide-react";
+import { projectCards, ProjectCard } from "@/data/projectData";
+
+function optimizeCloudinary(url: string) {
+  if (!url) return url;
+  if (url.includes("/image/upload/") && !url.includes("w_800")) {
+    return url.replace("/image/upload/", "/image/upload/w_800,q_auto,f_auto/");
+  }
+  return url;
+}
 
 const Projects = () => {
+  const [selectedProject, setSelectedProject] = useState<ProjectCard | null>(
+    null
+  );
+
   return (
     <section
       id="projects"
       className="bg-white text-black rounded-[28px] py-[70px] md:py-[100px] px-[6vw] xl:px-[max(6vw,calc(50vw-620px))]"
     >
-      <motion.header
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6 }}
-        className="mb-8"
-      >
+      <header className="mb-8">
         <h2 className="font-bricolage font-extrabold text-[clamp(32px,4.4vw,60px)] leading-none tracking-[-0.03em]">
           Code In Action
         </h2>
@@ -22,36 +29,32 @@ const Projects = () => {
           Real-world web applications, production systems, and frontend patterns
           engineered with modern precision.
         </p>
-      </motion.header>
+      </header>
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-7">
-        {projectCards.map((project, idx) => {
+        {projectCards.map((project) => {
           const visibleTags = project.tags.slice(0, 3);
           const extraCount = project.tags.length - 3;
 
           return (
-            <motion.article
+            <article
               key={project.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.35 }}
-              className="flex flex-col bg-[#0b0b0b] text-white rounded-[28px] p-3.5 min-w-0 hover:-translate-y-1.5 transition-transform duration-300 group will-change-transform"
+              onClick={() => setSelectedProject(project)}
+              className="flex flex-col bg-[#0b0b0b] text-white rounded-[28px] p-3.5 min-w-0 hover:-translate-y-1.5 transition-transform duration-300 group cursor-pointer"
             >
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block rounded-[18px] overflow-hidden"
+              <button
+                type="button"
+                onClick={() => setSelectedProject(project)}
+                className="block rounded-[18px] overflow-hidden bg-[#151515] text-left cursor-pointer"
               >
                 <img
-                  src={project.image[0]}
+                  src={optimizeCloudinary(project.image[0])}
                   alt={project.title}
                   loading="lazy"
                   decoding="async"
-                  className="w-full aspect-[2/1] object-cover rounded-[18px] grayscale group-hover:grayscale-0 transition-[filter] duration-300"
+                  className="w-full aspect-[2/1] object-cover rounded-[18px]"
                 />
-              </a>
+              </button>
 
               <div className="flex justify-between items-center gap-3 pt-5 px-2.5">
                 <div>
@@ -64,6 +67,7 @@ const Projects = () => {
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
                   aria-label={`Live ${project.title}`}
                   className="shrink-0 w-[54px] h-[54px] rounded-full bg-white text-black grid place-items-center text-[22px] transition-colors"
                 >
@@ -71,9 +75,19 @@ const Projects = () => {
                 </a>
               </div>
 
-              <p className="pt-3.5 px-2.5 text-[15px] opacity-75 line-clamp-4">
+              <p className="pt-3.5 px-2.5 text-[15px] opacity-75 line-clamp-3">
                 {project.description}
               </p>
+
+              <div className="px-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  className="text-xs font-semibold text-white underline underline-offset-4 hover:opacity-75 cursor-pointer"
+                >
+                  Read more →
+                </button>
+              </div>
 
               <ul className="flex flex-wrap gap-1.5 list-none py-4 px-2.5">
                 {visibleTags.map((tag) => (
@@ -92,6 +106,7 @@ const Projects = () => {
               </ul>
 
               <div
+                onClick={(e) => e.stopPropagation()}
                 className={`grid gap-2 pt-3 mt-auto border-t border-[#888]/40 ${
                   project.githubServer ? "grid-cols-2" : "grid-cols-1"
                 }`}
@@ -100,7 +115,7 @@ const Projects = () => {
                   href={project.githubClient}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border border-[#444] rounded-full py-[11px] px-1.5 text-center font-semibold text-sm hover:bg-white hover:text-black hover:border-white hover:-translate-y-0.5 transition-all duration-300"
+                  className="border border-[#444] rounded-full py-[11px] px-1.5 text-center font-semibold text-sm hover:bg-white hover:text-black hover:border-white transition-colors duration-250"
                 >
                   &lt;/&gt; Client code
                 </a>
@@ -109,16 +124,120 @@ const Projects = () => {
                     href={project.githubServer}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-[#444] rounded-full py-[11px] px-1.5 text-center font-semibold text-sm hover:bg-white hover:text-black hover:border-white hover:-translate-y-0.5 transition-all duration-300"
+                    className="border border-[#444] rounded-full py-[11px] px-1.5 text-center font-semibold text-sm hover:bg-white hover:text-black hover:border-white transition-colors duration-250"
                   >
                     &lt;/&gt; Server code
                   </a>
                 )}
               </div>
-            </motion.article>
+            </article>
           );
         })}
       </div>
+
+      {selectedProject && (
+        <div
+          onClick={() => setSelectedProject(null)}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4"
+        >
+          <div
+            data-lenis-prevent
+            onClick={(e) => e.stopPropagation()}
+            className="bg-[#0b0b0b] text-white border-0 sm:border sm:border-[#333] rounded-none sm:rounded-[28px] max-w-3xl w-full h-full sm:h-auto sm:max-h-[90vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden p-5 sm:p-8 relative"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedProject(null)}
+              aria-label="Close modal"
+              className="sticky top-0 float-right w-10 h-10 rounded-full bg-white text-black grid place-items-center hover:opacity-80 transition-opacity cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <h3 className="font-bricolage font-extrabold text-3xl sm:text-4xl pr-12">
+              {selectedProject.title}
+            </h3>
+            <p className="text-sm text-[#888] mt-1 mb-5">
+              {selectedProject.date}
+            </p>
+
+            <img
+              src={optimizeCloudinary(selectedProject.image[0])}
+              alt={selectedProject.title}
+              className="w-full aspect-[2/1] object-cover rounded-[18px] mb-6"
+            />
+
+            <p className="text-[#ccc] leading-relaxed mb-6">
+              {selectedProject.description}
+            </p>
+
+            {selectedProject.keyHighlights &&
+              selectedProject.keyHighlights.length > 0 && (
+                <div className="mb-6">
+                  <h4 className="font-bricolage font-bold text-lg mb-2 text-white">
+                    Key Highlights
+                  </h4>
+                  <ul className="list-disc pl-5 space-y-1.5 text-sm text-[#bbb]">
+                    {selectedProject.keyHighlights.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+            {selectedProject.problemItSolves && (
+              <div className="mb-6">
+                <h4 className="font-bricolage font-bold text-lg mb-2 text-white">
+                  Problem It Solves
+                </h4>
+                <p className="text-sm text-[#bbb] leading-relaxed">
+                  {selectedProject.problemItSolves}
+                </p>
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-2 mb-6">
+              {selectedProject.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="border border-[#444] rounded-full px-3 py-1 text-xs text-[#ddd]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-4 border-t border-[#222]">
+              <a
+                href={selectedProject.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white text-black rounded-full px-6 py-2.5 text-sm font-semibold hover:opacity-85 transition-opacity"
+              >
+                Live Site ↗
+              </a>
+              <a
+                href={selectedProject.githubClient}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-[#444] text-white rounded-full px-6 py-2.5 text-sm font-semibold hover:bg-white hover:text-black transition-colors"
+              >
+                &lt;/&gt; Client code
+              </a>
+              {selectedProject.githubServer && (
+                <a
+                  href={selectedProject.githubServer}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border border-[#444] text-white rounded-full px-6 py-2.5 text-sm font-semibold hover:bg-white hover:text-black transition-colors"
+                >
+                  &lt;/&gt; Server code
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
