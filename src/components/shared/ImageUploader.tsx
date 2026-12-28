@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
@@ -32,12 +33,13 @@ export default function ImageUploader({
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // ফাইল সাইজ ভ্যালিডেশন (Max 5MB)
     if (file.size > 5 * 1024 * 1024) {
       Swal.fire({
         position: "center",
         icon: "error",
         title: "Image size crosses 5 MB",
+        background: "#0b0b0b",
+        color: "#ffffff",
         showConfirmButton: false,
         timer: 1500,
       });
@@ -71,6 +73,8 @@ export default function ImageUploader({
         icon: "error",
         title: "Upload Failed",
         text: errorMessage,
+        background: "#0b0b0b",
+        color: "#ffffff",
         showConfirmButton: false,
         timer: 1500,
       });
@@ -88,8 +92,7 @@ export default function ImageUploader({
   };
 
   return (
-    <div className="space-y-3 font-hind">
-      {/* হিডেন ফাইল ইনপুট - কোনো পপআপ বা থার্ড পার্টি উইজেট ছাড়াই ব্রাউজারের নিজস্ব উইন্ডো খুলবে */}
+    <div className="space-y-3">
       <input
         ref={fileInputRef}
         type="file"
@@ -99,7 +102,7 @@ export default function ImageUploader({
       />
 
       {imageUrl ? (
-        <div className="relative w-full max-w-md h-52 rounded-xl overflow-hidden border border-slate-700 group shadow-md">
+        <div className="relative w-full max-w-md h-52 rounded-2xl overflow-hidden border border-[#333]">
           <img
             src={imageUrl}
             alt="Uploaded Preview"
@@ -108,8 +111,9 @@ export default function ImageUploader({
           <button
             type="button"
             onClick={handleRemove}
-            className="absolute top-3 right-3 p-1.5 bg-rose-600/90 hover:bg-rose-600 text-white rounded-lg backdrop-blur-sm transition-all cursor-pointer shadow-lg"
+            aria-label="Remove Image"
             title="Remove Image"
+            className="absolute top-3 right-3 p-1.5 bg-black/80 border border-[#555] hover:bg-white hover:text-black text-white rounded-full backdrop-blur-sm transition-colors cursor-pointer"
           >
             <X className="size-4" />
           </button>
@@ -117,27 +121,27 @@ export default function ImageUploader({
       ) : (
         <div
           onClick={() => !isUploading && fileInputRef.current?.click()}
-          className={`flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-slate-700 hover:border-primary/60 rounded-2xl cursor-pointer bg-slate-950/50 hover:bg-slate-900/40 transition-all group ${
+          className={`flex flex-col items-center justify-center w-full h-44 border border-dashed border-[#444] hover:border-white rounded-2xl cursor-pointer bg-black hover:bg-white/[0.02] transition-colors group ${
             isUploading ? "pointer-events-none opacity-60" : ""
           }`}
         >
           {isUploading ? (
-            <div className="flex flex-col items-center justify-center py-6 text-slate-300">
-              <Loader2 className="size-8 animate-spin text-primary mb-2" />
+            <div className="flex flex-col items-center justify-center py-6 text-[#ccc]">
+              <Loader2 className="size-6 animate-spin text-white mb-2" />
               <p className="text-sm font-medium">Uploading image...</p>
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center pt-5 pb-6 text-slate-400 group-hover:text-slate-300">
-              <div className="p-3 rounded-full bg-slate-800/80 mb-3 group-hover:bg-primary/20 group-hover:text-primary transition-colors">
-                <Upload className="size-6" />
+            <div className="flex flex-col items-center justify-center pt-5 pb-6 text-[#999] group-hover:text-white transition-colors">
+              <div className="p-3 rounded-full bg-white/10 mb-3 text-white">
+                <Upload className="size-5" />
               </div>
               <p className="mb-1 text-sm font-medium">
-                <span className="text-primary font-semibold">
+                <span className="text-white underline underline-offset-4">
                   Click to select image
                 </span>{" "}
                 or drag and drop
               </p>
-              <p className="text-xs text-slate-500">PNG, JPG, WEBP (Max 5MB)</p>
+              <p className="text-xs text-[#666]">PNG, JPG, WEBP (Max 5MB)</p>
             </div>
           )}
         </div>

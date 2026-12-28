@@ -14,6 +14,8 @@ export default function Logout() {
         position: "center",
         title: "Logged out",
         icon: "success",
+        background: "#0b0b0b",
+        color: "#ffffff",
         showConfirmButton: false,
         timer: 1300,
       });
@@ -21,16 +23,22 @@ export default function Logout() {
       refresh();
     } catch (error: any) {
       console.error(error.message);
-      Swal.fire("Something went wrong!", "", "error");
+      Swal.fire({
+        title: "Something went wrong!",
+        icon: "error",
+        background: "#0b0b0b",
+        color: "#ffffff",
+      });
     }
   };
 
   return (
     <button
+      type="button"
       onClick={handleLogout}
-      className="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 bg-slate-800/80 hover:bg-slate-800 hover:text-white border border-slate-700/60 transition-all shadow-sm group cursor-pointer"
+      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium text-[#bbb] border border-[#333] hover:border-white hover:text-white transition-colors cursor-pointer"
     >
-      <LogOut className="size-4 text-slate-400 group-hover:text-red-400 transition-colors" />
+      <LogOut className="size-4" />
       <span>Logout</span>
     </button>
   );

@@ -1,10 +1,10 @@
-import Logo from "@/components/shared/Logo";
-import { FileText, PlusCircle, Home, X } from "lucide-react";
+import Link from "next/link";
+import { FileText, ArrowLeft, X } from "lucide-react";
 import Logout from "./Logout";
 
 interface AdminSidebarProps {
-  activeTab: "manage" | "post";
-  setActiveTab: (tab: "manage" | "post") => void;
+  activeTab: "manage";
+  setActiveTab: (tab: "manage") => void;
   isOpen?: boolean;
   onClose?: () => void;
 }
@@ -21,38 +21,36 @@ export default function AdminSidebar({
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 md:hidden animate-in fade-in"
+          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 md:hidden"
         />
       )}
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 bg-slate-900/95 md:bg-slate-900/60 border-r border-slate-800 p-6 flex flex-col justify-between shrink-0 z-50 transition-transform duration-300 ease-in-out md:translate-x-0 ${
+        className={`fixed md:sticky top-0 left-0 h-svh w-64 bg-[#0b0b0b] border-r border-[#222] p-6 flex flex-col justify-between shrink-0 z-50 transition-transform duration-300 ease-in-out md:translate-x-0 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div>
-          {/* Top Header with Logo & Close button for Mobile */}
-          <div className="flex items-center justify-between pb-6 border-b border-slate-800 mb-6">
-            <div className="flex items-center gap-3">
-              <Logo />
-              <div>
-                <h2 className="text-base font-bold text-white tracking-wide">
-                  Admin Panel
-                </h2>
-                <span className="text-[10px] text-slate-400 font-medium block">
-                  TM Fuad Portfolio
-                </span>
-              </div>
+          {/* Top Header */}
+          <div className="flex items-center justify-between pb-6 border-b border-[#222] mb-6">
+            <div>
+              <h2 className="font-bricolage font-extrabold text-xl tracking-[-0.02em] text-white leading-tight">
+                Admin Panel
+              </h2>
+              <span className="text-xs text-[#777] block mt-0.5">
+                TM Fuad Portfolio
+              </span>
             </div>
 
-            {/* Mobile Close Button */}
             {onClose && (
               <button
+                type="button"
                 onClick={onClose}
-                className="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                aria-label="Close sidebar"
+                className="md:hidden p-1.5 rounded-full border border-[#333] text-[#aaa] hover:text-white hover:border-white transition-colors cursor-pointer"
               >
-                <X className="size-5" />
+                <X className="size-4" />
               </button>
             )}
           </div>
@@ -60,37 +58,31 @@ export default function AdminSidebar({
           {/* Navigation Links */}
           <nav className="space-y-2">
             <button
+              type="button"
               onClick={() => {
                 setActiveTab("manage");
                 if (onClose) onClose();
               }}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+              className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-sm transition-colors cursor-pointer ${
                 activeTab === "manage"
-                  ? "bg-primary text-white font-semibold shadow-lg shadow-primary/20"
-                  : "text-slate-400 hover:text-white hover:bg-slate-800/60"
+                  ? "bg-white text-black font-semibold"
+                  : "text-[#999] hover:text-white hover:bg-white/5"
               }`}
             >
               <FileText className="size-4" />
               <span>Manage Blogs</span>
             </button>
-
-            <button
-              onClick={() => {
-                setActiveTab("post");
-                if (onClose) onClose();
-              }}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
-                activeTab === "post"
-                  ? "bg-primary text-white font-semibold shadow-lg shadow-primary/20"
-                  : "text-slate-400 hover:text-white hover:bg-slate-800/60"
-              }`}
-            >
-              <PlusCircle className="size-4" />
-              <span>Post Blogs</span>
-            </button>
           </nav>
         </div>
-        <div className="pt-6 border-t border-slate-800">
+
+        <div className="pt-5 border-t border-[#222] space-y-3">
+          <Link
+            href="/"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2 text-xs text-[#777] hover:text-white transition-colors"
+          >
+            <ArrowLeft className="size-3.5" />
+            <span>Back to home</span>
+          </Link>
           <Logout />
         </div>
       </aside>

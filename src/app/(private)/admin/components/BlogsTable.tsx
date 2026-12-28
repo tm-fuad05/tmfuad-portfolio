@@ -7,16 +7,18 @@ import { BlogItem } from "@/sections/blog/BlogCards";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "@/lib/axios";
-import CustomLoader from "@/components/shared/CustomLoader";
 import UpdateBlogModal from "./UpdateBlog";
-import { Edit, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Edit, Loader2, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
+
+const ITEMS_PER_PAGE = 6;
 
 export default function BlogsTable() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { isPending, blogs } = useBlogs();
   const [selectedBlog, setSelectedBlog] = useState<BlogItem | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
@@ -30,6 +32,8 @@ export default function BlogsTable() {
           position: "center",
           icon: "success",
           title: "Successfully deleted",
+          background: "#0b0b0b",
+          color: "#ffffff",
           showConfirmButton: false,
           timer: 1300,
         });
@@ -37,16 +41,27 @@ export default function BlogsTable() {
       queryClient.invalidateQueries({ queryKey: ["blogs"] });
     },
     onError: (error) => {
-      alert(error.message);
+      Swal.fire({
+        position: "center",
+        icon: "error",
+        title: "Error",
+        text: error.message,
+        background: "#0b0b0b",
+        color: "#ffffff",
+      });
     },
   });
 
   const handleDeleteBlog = (id: string) => {
     Swal.fire({
-      title: "Do you want to delete this blog?",
+      title: "Delete this blog?",
+      text: "This action cannot be undone.",
       showCancelButton: true,
       confirmButtonText: "Delete",
-      confirmButtonColor: "red",
+      confirmButtonColor: "#ef4444",
+      cancelButtonColor: "#262626",
+      background: "#0b0b0b",
+      color: "#ffffff",
     }).then((result) => {
       if (result.isConfirmed) {
         deleteMutation.mutate(id);
@@ -55,73 +70,130 @@ export default function BlogsTable() {
   };
 
   if (isPending) {
-    return <CustomLoader />;
-  }
-  return (
-    <div
-      data-lenis-prevent
-      className="bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden"
-    >
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr className="border-b border-slate-800 bg-slate-950/50 text-xs font-semibold uppercase text-slate-400">
-              <th className="py-4 px-6">ID</th>
-              <th className="py-4 px-6">Image</th>
-              <th className="py-4 px-6">English Title</th>
-              <th className="py-4 px-6">Bangla Title</th>
-              <th className="py-4 px-6 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-800/60 text-slate-300">
-            {blogs?.map((blog, idx) => (
-              <tr
-                key={blog._id}
-                className="hover:bg-slate-800/30 transition-colors"
-              >
-                <td className="py-4 px-6 text-slate-400 font-mono text-xs">
-                  #{idx + 1}
-                </td>
-                <td className="px-6">
-                  <img
-                    onClick={() => router.push(`/blogs/${blog._id}`)}
-                    src={blog.image}
-                    alt=""
-                    className="w-15 h-9 border border-slate-500/60 cursor-pointer"
-                  />
-                </td>
-                <td className="py-4 px-6 font-medium text-white">
-                  {blog.titleE}
-                </td>
-                <td className="py-4 px-6 text-slate-400">{blog.titleB}</td>
-                <td className="py-4 px-6 text-right">
-                  <div className="flex items-center justify-end gap-2">
-                    <button
-                      onClick={() => {
-                        setSelectedBlog(blog);
-                      }}
-                      title="Edit"
-                      className="p-2 rounded-lg text-blue-400 hover:text-blue-300 hover:bg-blue-500/10 transition-colors cursor-pointer"
-                    >
-                      <Edit className="size-4" />
-                    </button>
-                    <button
-                      onClick={() => {
-                        if (!blog._id) return;
-                        handleDeleteBlog(blog._id);
-                      }}
-                      title="Delete"
-                      className="p-2 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors cursor-pointer"
-                    >
-                      <Trash2 className="size-4" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    return (
+      <div className="bg-[#0b0b0b] border border-[#333] rounded-[28px] py-20 flex items-center justify-center gap-2.5 text-sm text-[#999]">
+        <Loader2 className="size-4 animate-spin text-white" />
+        <span>Loading blogs...</span>
       </div>
+    );
+  }
+
+  const totalBlogs = blogs?.length ?? 0;
+  const totalPages = Math.max(1, Math.ceil(totalBlogs / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+  const paginatedBlogs = blogs?.slice(startIndex, startIndex + ITEMS_PER_PAGE) ?? [];
+
+  if (!totalBlogs) {
+    return (
+      <div className="bg-[#0b0b0b] border border-[#333] rounded-[28px] py-20 px-6 text-center text-sm text-[#777]">
+        No blog posts yet.
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-8">
+      {/* Cards Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {paginatedBlogs.map((blog, idx) => (
+          <article
+            key={blog._id}
+            className="flex flex-col bg-[#0b0b0b] border border-[#333] rounded-[24px] p-3.5 min-w-0 hover:-translate-y-1 transition-transform duration-250"
+          >
+            <button
+              type="button"
+              onClick={() => router.push(`/blogs/${blog._id}`)}
+              className="block rounded-[16px] overflow-hidden bg-[#151515] cursor-pointer"
+            >
+              <img
+                src={blog.image}
+                alt={blog.titleE}
+                className="w-full aspect-video object-cover hover:opacity-85 transition-opacity"
+              />
+            </button>
+
+            <div className="px-1.5 pt-4 pb-4 flex-1">
+              <h3 className="font-bricolage font-bold text-lg text-white leading-snug line-clamp-2">
+                {blog.titleE}
+              </h3>
+              <p className="text-sm text-[#999] font-hind line-clamp-1 mt-1">
+                {blog.titleB}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-between pt-3 px-1.5 mt-auto border-t border-[#222]">
+              <span className="text-xs font-mono text-[#666]">
+                #{String(startIndex + idx + 1).padStart(2, "0")}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedBlog(blog)}
+                  title="Edit"
+                  aria-label={`Edit ${blog.titleE}`}
+                  className="p-2 rounded-full border border-[#333] text-[#ccc] hover:bg-white hover:text-black hover:border-white transition-colors cursor-pointer"
+                >
+                  <Edit className="size-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!blog._id) return;
+                    handleDeleteBlog(blog._id);
+                  }}
+                  title="Delete"
+                  aria-label={`Delete ${blog.titleE}`}
+                  className="p-2 rounded-full border border-[#333] text-[#ccc] hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors cursor-pointer"
+                >
+                  <Trash2 className="size-3.5" />
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {/* Pagination Bar */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+            disabled={safePage === 1}
+            aria-label="Previous page"
+            className="p-2.5 rounded-full border border-[#333] text-white hover:border-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="size-4" />
+          </button>
+
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+            <button
+              key={page}
+              type="button"
+              onClick={() => setCurrentPage(page)}
+              className={`min-w-[38px] h-[38px] rounded-full text-sm transition-colors cursor-pointer ${
+                safePage === page
+                  ? "bg-white text-black font-semibold border border-white"
+                  : "border border-[#333] text-[#aaa] hover:border-white hover:text-white"
+              }`}
+            >
+              {page}
+            </button>
+          ))}
+
+          <button
+            type="button"
+            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+            disabled={safePage === totalPages}
+            aria-label="Next page"
+            className="p-2.5 rounded-full border border-[#333] text-white hover:border-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+          >
+            <ChevronRight className="size-4" />
+          </button>
+        </div>
+      )}
+
       {/* Modal For update blog */}
       <UpdateBlogModal
         key={selectedBlog?._id}

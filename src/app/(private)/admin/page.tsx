@@ -1,34 +1,34 @@
 "use client";
 
 import { useState } from "react";
-import Logo from "@/components/shared/Logo";
-import AdminSidebar from "./components/AdminSidebar";
-import PostBlogForm from "./components/PostBlogForm";
 import { Menu } from "lucide-react";
+import AdminSidebar from "./components/AdminSidebar";
 import ManageBlogs from "./components/ManageBlogs";
 
 export default function AdminPage() {
-  const [activeTab, setActiveTab] = useState<"manage" | "post">("manage");
+  const [activeTab, setActiveTab] = useState<"manage">("manage");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#020617] text-white flex flex-col md:flex-row relative">
-      {/* Mobile Top Header with Hamburger */}
-      <header className="md:hidden flex items-center justify-between p-4 bg-slate-900/80 border-b border-slate-800 backdrop-blur-md sticky top-0 z-30">
+    <div className="min-h-svh bg-black text-white flex flex-col md:flex-row relative">
+      {/* Mobile Top Header */}
+      <header className="md:hidden flex items-center justify-between px-5 py-4 bg-black/90 border-b border-[#222] backdrop-blur-md sticky top-0 z-30">
         <div className="flex items-center gap-3">
           <button
+            type="button"
             onClick={() => setIsMobileMenuOpen(true)}
-            className="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer"
+            className="p-2 rounded-full border border-[#333] text-white hover:border-white transition-colors cursor-pointer"
             aria-label="Open sidebar"
           >
-            <Menu className="size-5" />
+            <Menu className="size-4" />
           </button>
-          <span className="font-bold text-sm text-white">Admin Dashboard</span>
+          <span className="font-bricolage font-bold text-base text-white">
+            Admin Panel
+          </span>
         </div>
-        <Logo />
       </header>
 
-      {/* Sidebar (Desktop sticky + Mobile responsive drawer) */}
+      {/* Sidebar */}
       <AdminSidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -37,8 +37,10 @@ export default function AdminPage() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 p-6 md:p-10 overflow-y-auto">
-        {activeTab === "manage" ? <ManageBlogs /> : <PostBlogForm />}
+      <main className="flex-1 px-5 py-7 sm:px-8 sm:py-10 lg:px-12 lg:py-12 overflow-y-auto">
+        <div className="max-w-5xl mx-auto">
+          <ManageBlogs />
+        </div>
       </main>
     </div>
   );
