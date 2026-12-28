@@ -4,7 +4,7 @@
 import dynamic from "next/dynamic";
 import Swal from "sweetalert2";
 import { apiClient } from "@/lib/axios";
-import { ProjectItem } from "@/hooks/useProjects";
+import { ProjectItem } from "@/types/project";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Send, X } from "lucide-react";
 import { useRef, useState, useEffect } from "react";

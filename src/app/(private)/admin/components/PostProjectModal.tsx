@@ -7,7 +7,7 @@ import { apiClient } from "@/lib/axios";
 import Swal from "sweetalert2";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import ImageUploader from "@/components/shared/ImageUploader";
-import { ProjectItem } from "@/hooks/useProjects";
+import { ProjectItem } from "@/types/project";
 
 const MDEditor = dynamic(() => import("@uiw/react-md-editor"), { ssr: false });
 

@@ -2,7 +2,8 @@
 "use client";
 
 import Swal from "sweetalert2";
-import useProjects, { ProjectItem } from "@/hooks/useProjects";
+import { ProjectItem } from "@/types/project";
+import useProjects from "@/hooks/useProjects";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "@/lib/axios";
