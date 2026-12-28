@@ -16,6 +16,11 @@ export async function POST(req: NextRequest) {
   try {
     const formData = await req.formData();
     const file = formData.get("file") as File | null;
+    const requestedFolder = formData.get("folder");
+    const folder =
+      requestedFolder === "projects"
+        ? "tmfuad_portfolio/projects"
+        : "tmfuad_portfolio/blogs";
 
     if (!file) {
       return NextResponse.json(
@@ -32,7 +37,7 @@ export async function POST(req: NextRequest) {
       cloudinary.uploader
         .upload_stream(
           {
-            folder: "tmfuad_portfolio/blogs",
+            folder,
             resource_type: "image",
           },
           (error, result) => {
