@@ -2,8 +2,6 @@ import { apiClient } from "@/lib/axios";
 import { ProjectItem } from "@/types/project";
 import { useQuery } from "@tanstack/react-query";
 
-export type { ProjectItem };
-
 export default function useProjects() {
   const {
     isPending,
