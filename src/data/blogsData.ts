@@ -3,8 +3,6 @@ import { cache } from "react";
 import client from "@/lib/dbConnect";
 import { BlogItem } from "@/sections/blog/BlogCards";
 import { ObjectId } from "mongodb";
-import axios from "axios";
-import { apiClient } from "@/lib/axios";
 
 const blogCollection = client.db("portfolioDB").collection("blogs");
 

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { FileText, ArrowLeft, X } from "lucide-react";
+import { FileText, FolderKanban, ArrowLeft, X } from "lucide-react";
 import Logout from "./Logout";
 
 interface AdminSidebarProps {
-  activeTab: "manage";
-  setActiveTab: (tab: "manage") => void;
+  activeTab: "manage" | "projects";
+  setActiveTab: (tab: "manage" | "projects") => void;
   isOpen?: boolean;
   onClose?: () => void;
 }
@@ -71,6 +71,22 @@ export default function AdminSidebar({
             >
               <FileText className="size-4" />
               <span>Manage Blogs</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("projects");
+                if (onClose) onClose();
+              }}
+              className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-sm transition-colors cursor-pointer ${
+                activeTab === "projects"
+                  ? "bg-white text-black font-semibold"
+                  : "text-[#999] hover:text-white hover:bg-white/5"
+              }`}
+            >
+              <FolderKanban className="size-4" />
+              <span>Manage Projects</span>
             </button>
           </nav>
         </div>

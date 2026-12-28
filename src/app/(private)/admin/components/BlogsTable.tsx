@@ -82,7 +82,8 @@ export default function BlogsTable() {
   const totalPages = Math.max(1, Math.ceil(totalBlogs / ITEMS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
   const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
-  const paginatedBlogs = blogs?.slice(startIndex, startIndex + ITEMS_PER_PAGE) ?? [];
+  const paginatedBlogs =
+    blogs?.slice(startIndex, startIndex + ITEMS_PER_PAGE) ?? [];
 
   if (!totalBlogs) {
     return (
@@ -117,9 +118,6 @@ export default function BlogsTable() {
               <h3 className="font-bricolage font-bold text-lg text-white leading-snug line-clamp-2">
                 {blog.titleE}
               </h3>
-              <p className="text-sm text-[#999] font-hind line-clamp-1 mt-1">
-                {blog.titleB}
-              </p>
             </div>
 
             <div className="flex items-center justify-between pt-3 px-1.5 mt-auto border-t border-[#222]">

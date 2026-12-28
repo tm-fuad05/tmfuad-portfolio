@@ -2,16 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { BlogItem } from "@/types/blog";
 
-export interface BlogItem {
-  _id?: string;
-  titleE: string;
-  titleB: string;
-  title?: string;
-  image: string;
-  descriptionBangla?: string;
-  descriptionEnglish?: string;
-}
+export type { BlogItem };
 
 export default function BlogCards({ blogs }: { blogs: BlogItem[] }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);

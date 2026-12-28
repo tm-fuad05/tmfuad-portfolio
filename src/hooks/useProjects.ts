@@ -1,10 +1,8 @@
 import { apiClient } from "@/lib/axios";
-import { ProjectCard } from "@/data/projectData";
+import { ProjectItem } from "@/types/project";
 import { useQuery } from "@tanstack/react-query";
 
-export interface ProjectItem extends ProjectCard {
-  _id?: string;
-}
+export type { ProjectItem };
 
 export default function useProjects() {
   const {

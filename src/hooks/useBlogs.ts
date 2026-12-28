@@ -1,6 +1,8 @@
 import { apiClient } from "@/lib/axios";
-import { BlogItem } from "@/sections/blog/BlogCards";
+import { BlogItem } from "@/types/blog";
 import { useQuery } from "@tanstack/react-query";
+
+export type { BlogItem };
 
 export default function useBlogs() {
   const {

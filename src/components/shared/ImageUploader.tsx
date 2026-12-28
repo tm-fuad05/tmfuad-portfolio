@@ -12,6 +12,7 @@ interface ImageUploaderProps {
   onImageUploaded: (url: string) => void;
   onImageRemoved?: () => void;
   defaultImage?: string | null;
+  folder?: "blogs" | "projects";
 }
 
 export default function ImageUploader({
@@ -20,6 +21,7 @@ export default function ImageUploader({
   onImageUploaded,
   onImageRemoved,
   defaultImage = null,
+  folder = "blogs",
 }: ImageUploaderProps) {
   const [imageUrl, setImageUrl] = useState<string | null>(defaultImage);
 
@@ -51,6 +53,7 @@ export default function ImageUploader({
       setIsUploading(true);
       const formData = new FormData();
       formData.append("file", file);
+      formData.append("folder", folder);
 
       const response = await fetch("/api/upload", {
         method: "POST",

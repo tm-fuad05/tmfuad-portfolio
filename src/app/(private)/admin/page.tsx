@@ -4,9 +4,10 @@ import { useState } from "react";
 import { Menu } from "lucide-react";
 import AdminSidebar from "./components/AdminSidebar";
 import ManageBlogs from "./components/ManageBlogs";
+import ManageProjects from "./components/ManageProjects";
 
 export default function AdminPage() {
-  const [activeTab, setActiveTab] = useState<"manage">("manage");
+  const [activeTab, setActiveTab] = useState<"manage" | "projects">("manage");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
@@ -39,7 +40,7 @@ export default function AdminPage() {
       {/* Main Content Area */}
       <main className="flex-1 px-5 py-7 sm:px-8 sm:py-10 lg:px-12 lg:py-12 overflow-y-auto">
         <div className="max-w-5xl mx-auto">
-          <ManageBlogs />
+          {activeTab === "manage" ? <ManageBlogs /> : <ManageProjects />}
         </div>
       </main>
     </div>
