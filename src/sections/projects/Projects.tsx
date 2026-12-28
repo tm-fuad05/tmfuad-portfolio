@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { X } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { projectCards, ProjectCard } from "@/data/projectData";
 
 function optimizeCloudinary(url: string) {
@@ -14,6 +16,9 @@ function optimizeCloudinary(url: string) {
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectCard | null>(
     null
+  );
+  const sortedProjects = [...projectCards].sort(
+    (a, b) => a.displayOrder - b.displayOrder
   );
 
   return (
@@ -32,13 +37,14 @@ const Projects = () => {
       </header>
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-7">
-        {projectCards.map((project) => {
+        {sortedProjects.map((project) => {
           const visibleTags = project.tags.slice(0, 3);
           const extraCount = project.tags.length - 3;
+          const summary = project.description.split("\n")[0];
 
           return (
             <article
-              key={project.id}
+              key={project.displayOrder}
               onClick={() => setSelectedProject(project)}
               className="flex flex-col bg-[#0b0b0b] text-white rounded-[28px] p-3.5 min-w-0 hover:-translate-y-1.5 transition-transform duration-300 group cursor-pointer"
             >
@@ -76,7 +82,7 @@ const Projects = () => {
               </div>
 
               <p className="pt-3.5 px-2.5 text-[15px] opacity-75 line-clamp-3">
-                {project.description}
+                {summary}
               </p>
 
               <div className="px-2.5 pt-2">
@@ -173,34 +179,54 @@ const Projects = () => {
               className="w-full aspect-[2/1] object-cover rounded-[18px] mb-6"
             />
 
-            <p className="text-[#ccc] leading-relaxed mb-6">
-              {selectedProject.description}
-            </p>
-
-            {selectedProject.keyHighlights &&
-              selectedProject.keyHighlights.length > 0 && (
-                <div className="mb-6">
-                  <h4 className="font-bricolage font-bold text-lg mb-2 text-white">
-                    Key Highlights
-                  </h4>
-                  <ul className="list-disc pl-5 space-y-1.5 text-sm text-[#bbb]">
-                    {selectedProject.keyHighlights.map((item, i) => (
-                      <li key={i}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-            {selectedProject.problemItSolves && (
-              <div className="mb-6">
-                <h4 className="font-bricolage font-bold text-lg mb-2 text-white">
-                  Problem It Solves
-                </h4>
-                <p className="text-sm text-[#bbb] leading-relaxed">
-                  {selectedProject.problemItSolves}
-                </p>
-              </div>
-            )}
+            <div className="text-[#ccc] text-[15px] leading-relaxed mb-6 space-y-4">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={{
+                  h1: ({ children }) => (
+                    <h3 className="font-bricolage font-bold text-2xl text-white mt-6 mb-2">
+                      {children}
+                    </h3>
+                  ),
+                  h2: ({ children }) => (
+                    <h3 className="font-bricolage font-bold text-xl text-white mt-6 mb-2">
+                      {children}
+                    </h3>
+                  ),
+                  h3: ({ children }) => (
+                    <h4 className="font-bricolage font-bold text-lg text-white mt-5 mb-2">
+                      {children}
+                    </h4>
+                  ),
+                  p: ({ children }) => (
+                    <p className="text-[#ccc] leading-relaxed">{children}</p>
+                  ),
+                  ul: ({ children }) => (
+                    <ul className="list-disc pl-5 space-y-1.5 text-sm text-[#bbb]">
+                      {children}
+                    </ul>
+                  ),
+                  ol: ({ children }) => (
+                    <ol className="list-decimal pl-5 space-y-1.5 text-sm text-[#bbb]">
+                      {children}
+                    </ol>
+                  ),
+                  li: ({ children }) => <li>{children}</li>,
+                  strong: ({ children }) => (
+                    <strong className="font-semibold text-white">
+                      {children}
+                    </strong>
+                  ),
+                  code: ({ children }) => (
+                    <code className="bg-white/10 text-white px-1.5 py-0.5 rounded text-xs font-mono">
+                      {children}
+                    </code>
+                  ),
+                }}
+              >
+                {selectedProject.description}
+              </ReactMarkdown>
+            </div>
 
             <div className="flex flex-wrap gap-2 mb-6">
               {selectedProject.tags.map((tag) => (
