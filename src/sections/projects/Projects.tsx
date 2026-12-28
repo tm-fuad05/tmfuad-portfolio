@@ -1,9 +1,9 @@
 "use client";
 import { useState } from "react";
-import { X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { projectCards, ProjectCard } from "@/data/projectData";
+import useProjects, { ProjectItem } from "@/hooks/useProjects";
 
 function optimizeCloudinary(url: string) {
   if (!url) return url;
@@ -14,12 +14,10 @@ function optimizeCloudinary(url: string) {
 }
 
 const Projects = () => {
-  const [selectedProject, setSelectedProject] = useState<ProjectCard | null>(
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
-  const sortedProjects = [...projectCards].sort(
-    (a, b) => a.displayOrder - b.displayOrder
-  );
+  const { isPending, projects } = useProjects();
 
   return (
     <section
@@ -36,16 +34,26 @@ const Projects = () => {
         </p>
       </header>
 
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-7">
-        {sortedProjects.map((project) => {
-          const visibleTags = project.tags.slice(0, 3);
-          const extraCount = project.tags.length - 3;
-          const summary = project.description.split("\n")[0];
+      {isPending ? (
+        <div className="py-20 flex items-center justify-center gap-2.5 text-sm text-[#555]">
+          <Loader2 className="size-4 animate-spin text-black" />
+          <span>Loading projects...</span>
+        </div>
+      ) : !projects?.length ? (
+        <div className="py-20 text-center text-sm text-[#555]">
+          No projects found.
+        </div>
+      ) : (
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-7">
+          {projects.map((project) => {
+            const visibleTags = project.tags?.slice(0, 3) ?? [];
+            const extraCount = (project.tags?.length ?? 0) - 3;
+            const summary = project.description?.split("\n")[0] ?? "";
 
-          return (
-            <article
-              key={project.displayOrder}
-              onClick={() => setSelectedProject(project)}
+            return (
+              <article
+                key={project._id ?? project.displayOrder}
+                onClick={() => setSelectedProject(project)}
               className="flex flex-col bg-[#0b0b0b] text-white rounded-[28px] p-3.5 min-w-0 hover:-translate-y-1.5 transition-transform duration-300 group cursor-pointer"
             >
               <button
@@ -54,7 +62,7 @@ const Projects = () => {
                 className="block rounded-[18px] overflow-hidden bg-[#151515] text-left cursor-pointer"
               >
                 <img
-                  src={optimizeCloudinary(project.image[0])}
+                  src={optimizeCloudinary(project.image)}
                   alt={project.title}
                   loading="lazy"
                   decoding="async"
@@ -146,6 +154,7 @@ const Projects = () => {
           );
         })}
       </div>
+      )}
 
       {selectedProject && (
         <div
@@ -174,7 +183,7 @@ const Projects = () => {
             </p>
 
             <img
-              src={optimizeCloudinary(selectedProject.image[0])}
+              src={optimizeCloudinary(selectedProject.image)}
               alt={selectedProject.title}
               className="w-full aspect-[2/1] object-cover rounded-[18px] mb-6"
             />

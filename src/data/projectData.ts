@@ -1,6 +1,6 @@
 export interface ProjectCard {
   displayOrder: number;
-  image: string[];
+  image: string;
   title: string;
   description: string;
   processing?: boolean;
@@ -14,9 +14,8 @@ export interface ProjectCard {
 export const projectCards: ProjectCard[] = [
   {
     displayOrder: 1,
-    image: [
+    image:
       "https://res.cloudinary.com/djdzuwgqr/image/upload/v1798325037/frhiocfqrgtrsbokzwep.png",
-    ],
     title: "EWU Innovators",
     description: `Official full-stack platform for EWU Innovators—East West University's student-led tech and research community. Built with a Next.js App Router frontend and NestJS + PostgreSQL backend, it combines interactive 3D visuals, member and project showcases, technical blogs, moderation queues, and an RBAC dashboard.
 
@@ -56,12 +55,8 @@ As East West University builders shipped more projects and contest entries, we w
   },
   {
     displayOrder: 2,
-    image: [
+    image:
       "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042039/olm1fcuhjlt0r5ocuzs6.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042004/yj7k4wxkrfuivad4q7x4.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042004/oqjyypsqefiuucduglx6.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042004/miptoyd3clh8yyezr4jx.png",
-    ],
     title: "FitRack",
     description: `The Fitness Tracker Web Application is a MERN stack platform designed for fitness enthusiasts, trainers, and administrators. It features user authentication, role-based dashboards, trainer booking, Stripe payments, and a dynamic forum.
 
@@ -94,12 +89,8 @@ Fitness enthusiasts often struggle to find verified trainers and manage their wo
   },
   {
     displayOrder: 3,
-    image: [
+    image:
       "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042055/v0qet0jl4dvarnekkkte.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042051/nws2epcfyfxavot7vh0i.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042044/pogkwxlq92hvpqjoncuh.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042044/hkerqxyqem17ypejtllg.png",
-    ],
     title: "PastPortals",
     description: `This web application allows users to track, manage, and interact with historical artifacts. Users can log in, add artifacts, and like artifacts while exploring detailed information about each item.
 
@@ -124,12 +115,8 @@ My passion for history inspired me to create a web portal where community member
   },
   {
     displayOrder: 4,
-    image: [
+    image:
       "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042065/uljcutn731i77lrhpr4g.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042045/kifx1xfntmdbrx6vbsyy.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042046/tsn1ttjfvfgtyx75cxru.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042046/d7nxvaofbxf7wwuis7wx.png",
-    ],
     title: "LogicLab.",
     description: `LogicLab is a comprehensive React & JavaScript logic showcase engineered to demonstrate essential web development patterns, custom hook architectures, and frontend algorithms.
 
@@ -153,12 +140,8 @@ While building complex client apps, I repeatedly noticed common UI pattern chall
   },
   {
     displayOrder: 5,
-    image: [
+    image:
       "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042134/hygj6frxegckox4bseb6.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042068/cihtscif6jab1dk1qofr.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042071/wkmxobbpkjsaxkucqrbp.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042068/vahfjj3es0qnlrryzmxq.png",
-    ],
     title: "DevTech Ltd.",
     description: `A specialized digital agency driven by a collaborative team of developers and UI/UX designers. We design and engineer end-to-end web applications, dynamic digital products, and high-converting user interfaces.
 
@@ -182,12 +165,8 @@ To showcase our software agency's capability in building high-end web products, 
   },
   {
     displayOrder: 6,
-    image: [
+    image:
       "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042159/al23jpsejjc69n41dhf7.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042139/fxbsrgorrzrwtznskq9v.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042137/sbapcecq3cv1ao76bb3b.png",
-      "https://res.cloudinary.com/djdzuwgqr/image/upload/v1796042138/s779ai7gyensfrtge5xq.png",
-    ],
     title: "Lingo Bingo",
     description: `Lingo Bingo is an engaging vocabulary-building web application built with React and Tailwind CSS. The app focuses on providing learners with a smooth, intuitive, and visually appealing experience.
 

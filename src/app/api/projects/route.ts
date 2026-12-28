@@ -11,7 +11,10 @@ const projectCollection = client.db("portfolioDB").collection("projects");
 
 export async function GET() {
   try {
-    const projects = await projectCollection.find().toArray();
+    const projects = await projectCollection
+      .find()
+      .sort({ displayOrder: 1 })
+      .toArray();
     return NextResponse.json(
       {
         success: true,
