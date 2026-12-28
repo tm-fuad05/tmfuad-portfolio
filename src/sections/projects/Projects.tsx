@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ProjectItem } from "@/types/project";
 import useProjects from "@/hooks/useProjects";
+import SectionTitle from "@/components/shared/SectionTitle";
 
 function optimizeCloudinary(url: string) {
   if (!url) return url;
@@ -25,15 +26,10 @@ const Projects = () => {
       id="projects"
       className="bg-white text-black rounded-[28px] py-[70px] md:py-[100px] px-[6vw] xl:px-[max(6vw,calc(50vw-620px))]"
     >
-      <header className="mb-8">
-        <h2 className="font-bricolage font-extrabold text-[clamp(32px,4.4vw,60px)] leading-none tracking-[-0.03em]">
-          Code In Action
-        </h2>
-        <p className="opacity-65 max-w-[520px] text-lg mt-2">
-          Real-world web applications, production systems, and frontend patterns
-          engineered with modern precision.
-        </p>
-      </header>
+      <SectionTitle
+        title="Code In Action"
+        subtitle=" Real-world web applications, production systems, and frontend patterns engineered with modern precision."
+      />
 
       {isPending ? (
         <div className="py-20 flex items-center justify-center gap-2.5 text-sm text-[#555]">

@@ -99,20 +99,10 @@ const ContactMe = () => {
         id="contact"
         className="bg-black text-white py-[70px] md:py-[100px] px-[6vw] xl:px-[max(6vw,calc(50vw-620px))]"
       >
-        <motion.header
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="mb-8"
-        >
-          <h2 className="font-bricolage font-extrabold text-[clamp(32px,4.4vw,60px)] leading-none tracking-[-0.03em]">
-            Get In Touch
-          </h2>
-          <p className="opacity-65 max-w-[520px] text-lg mt-2">
-            Get in Touch and Let’s Create Something Amazing
-          </p>
-        </motion.header>
+        <SectionTitle
+          title="Get In Touch"
+          subtitle="Get in Touch and Let’s Create Something Amazing"
+        />
 
         <SendMsg
           form={form}

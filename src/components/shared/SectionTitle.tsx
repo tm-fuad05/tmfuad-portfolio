@@ -1,47 +1,25 @@
 "use client";
-
-import { ReactNode } from "react";
 import { motion } from "framer-motion";
 
 interface SectionTitleProps {
   title: string;
   subtitle?: string;
-  icon?: ReactNode;
-  id?: string;
 }
 
-const SectionTitle = ({ title, subtitle, id }: SectionTitleProps) => {
-  const sectionId = id || title.toLowerCase().replace(/\s+/g, "-");
-
+const SectionTitle = ({ title, subtitle = "" }: SectionTitleProps) => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 25 }}
+    <motion.header
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      id={sectionId}
-      data-section-title
-      className="relative mb-14 md:mb-20 flex flex-col items-start text-left select-none w-full"
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.6 }}
+      className="mb-8"
     >
-      {/* 1. LAYERED TITLE CONTAINER (সবকিছু বামে অ্যালাইন করা) */}
-
-      <h2 className="text-4xl md:text-5xl lg:text-7xl font-black capitalize tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white via-neutral-200 to-neutral-500">
+      <h2 className="text-[42px] lg:text-6xl font-bricolage font-extrabold leading-none tracking-[-0.03em]">
         {title}
       </h2>
-
-      {/* 2. SUBTITLE (একদম বামে অ্যালাইনড) */}
-      {subtitle && (
-        <p className="relative z-10 mt-3 max-w-md text-paragraph text-sm sm:text-base font-normal leading-relaxed text-left">
-          {subtitle}
-        </p>
-      )}
-
-      {/* 3. MINIMAL DIVIDER LINE (বামে শুরু হওয়া অ্যাকসেন্ট লাইন) */}
-      <div className="relative z-10 mt-5 flex items-center justify-start gap-1.5">
-        <span className="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(37,99,235,0.8)]" />
-        <div className="h-[2px] w-16 sm:w-24 bg-gradient-to-r from-primary to-transparent rounded-full" />
-      </div>
-    </motion.div>
+      <p className="opacity-65 max-w-[520px] text-lg mt-2">{subtitle}</p>
+    </motion.header>
   );
 };
 

@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { educationEntries } from "@/data/educationData";
+import SectionTitle from "@/components/shared/SectionTitle";
 
 const Education = () => {
   return (
@@ -8,17 +9,7 @@ const Education = () => {
       id="education"
       className="bg-white text-black rounded-[28px] py-[70px] md:py-[100px] px-[6vw] xl:px-[max(6vw,calc(50vw-620px))]"
     >
-      <motion.header
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5 }}
-        className="mb-8"
-      >
-        <h2 className="font-bricolage font-extrabold text-[clamp(32px,4.4vw,60px)] leading-none tracking-[-0.03em]">
-          Education
-        </h2>
-      </motion.header>
+      <SectionTitle title="Education" />
 
       <ul className="list-none p-0">
         {educationEntries.map((entry, idx) => (
