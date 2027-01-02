@@ -3,6 +3,8 @@
 import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 
+const isProd = process.env.NODE_ENV === "production";
+
 export async function VerifyAdminPassword(input: string) {
   const cookieStore = await cookies();
   const adminPass = process.env.ADMIN_PASS;
@@ -23,20 +25,14 @@ export async function VerifyAdminPassword(input: string) {
     cookieStore.delete({
       name: "login_attempts",
       path: "/",
-      domain:
-        process.env.NODE_ENV === "production"
-          ? ".tanvirmahmud.online"
-          : undefined,
+      domain: isProd ? ".tanvirmahmud.online" : undefined,
     });
     cookieStore.set("admin_session", secret as string, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      secure: isProd,
+      sameSite: isProd ? "strict" : "none",
       path: "/",
-      domain:
-        process.env.NODE_ENV === "production"
-          ? ".tanvirmahmud.online"
-          : undefined,
+      domain: isProd ? ".tanvirmahmud.online" : undefined,
       maxAge: 3600 * 2,
     });
     return { success: true };
@@ -44,13 +40,10 @@ export async function VerifyAdminPassword(input: string) {
     attempts += 1;
     cookieStore.set("login_attempts", attempts.toString() as string, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      secure: isProd,
+      sameSite: isProd ? "strict" : "none",
       path: "/",
-      domain:
-        process.env.NODE_ENV === "production"
-          ? ".tanvirmahmud.online"
-          : undefined,
+      domain: isProd ? ".tanvirmahmud.online" : undefined,
       maxAge: 60 * 15,
     });
 
@@ -64,9 +57,6 @@ export async function logout() {
   cookieStore.delete({
     name: "admin_session",
     path: "/",
-    domain:
-      process.env.NODE_ENV === "production"
-        ? ".tanvirmahmud.online"
-        : undefined,
+    domain: isProd ? ".tanvirmahmud.online" : undefined,
   });
 }

@@ -8,6 +8,8 @@ const socialLinks = [
 ];
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="bg-black text-white border-t border-[#222] pt-16 pb-[120px] px-[6vw] xl:px-[max(6vw,calc(50vw-620px))] text-sm">
       <div className="flex justify-center items-center gap-[2vw] font-bricolage font-extrabold text-[13vw] leading-[1.1] text-center whitespace-nowrap text-transparent [-webkit-text-stroke:1px_#555] mb-5 select-none">
@@ -22,7 +24,7 @@ const Footer = () => {
       </div>
 
       <div className="flex flex-wrap justify-between items-center gap-4">
-        <p>© 2026 Tanvir Mahmud Fuad</p>
+        <p>© {currentYear} Tanvir Mahmud Fuad</p>
         <div className="flex flex-wrap gap-5 font-semibold">
           {socialLinks.map((item) => (
             <a

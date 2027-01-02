@@ -6,7 +6,13 @@ import { BlogItem } from "@/types/blog";
 
 export type { BlogItem };
 
-export default function BlogCards({ blogs }: { blogs: BlogItem[] }) {
+export default function BlogCards({
+  blogs,
+  showSeeAll = true,
+}: {
+  blogs: BlogItem[];
+  showSeeAll?: boolean;
+}) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -77,12 +83,14 @@ export default function BlogCards({ blogs }: { blogs: BlogItem[] }) {
         })}
       </div>
 
-      <Link
-        href="/blogs"
-        className="inline-block border border-white text-white rounded-full px-[26px] py-3 mt-7 text-[15px] font-semibold hover:bg-white hover:text-black hover:-translate-y-0.5 transition-all duration-250"
-      >
-        See All Blogs
-      </Link>
+      {showSeeAll && (
+        <Link
+          href="/blogs"
+          className="inline-block border border-white text-white rounded-full px-[26px] py-3 mt-7 text-[15px] font-semibold hover:bg-white hover:text-black hover:-translate-y-0.5 transition-all duration-250"
+        >
+          See All Blogs
+        </Link>
+      )}
     </>
   );
 }
