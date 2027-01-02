@@ -9,6 +9,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Send, X } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
 import ImageUploader from "@/components/shared/ImageUploader";
+import slugify from "slugify";
 
 const MDEditor = dynamic(() => import("@uiw/react-md-editor"), { ssr: false });
 
@@ -83,10 +84,20 @@ export default function UpdateBlogModal({
   });
 
   const formAction = (formData: FormData) => {
+    const titleB = formData.get("titleB") as string;
+    const titleE = formData.get("titleE") as string;
+
     const updatedBlog: BlogItem = {
       _id: selectedBlog?._id,
-      titleB: formData.get("titleB") as string,
-      titleE: formData.get("titleE") as string,
+      titleE,
+      titleB,
+      ...(titleE && {
+        slug: slugify(titleE, {
+          lower: true,
+          strict: true,
+          trim: true,
+        }),
+      }),
       image: imageUrl!,
       descriptionBangla,
       descriptionEnglish,

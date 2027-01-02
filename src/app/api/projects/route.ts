@@ -212,9 +212,9 @@ export async function DELETE(req: NextRequest) {
   }
 
   try {
-    const { id } = await req.json();
+    const { _id } = await req.json();
 
-    if (!id) {
+    if (!_id) {
       return NextResponse.json(
         {
           success: false,
@@ -224,7 +224,7 @@ export async function DELETE(req: NextRequest) {
       );
     }
 
-    const projectObjectId = new ObjectId(id as string);
+    const projectObjectId = new ObjectId(_id as string);
 
     // ১. প্রথমে প্রজেক্টটি খুঁজে বের করে ক্লাউডিনারি থেকে ছবিগুলো ডিলিট করা
     const projectToDelete = await projectCollection.findOne({
@@ -246,7 +246,7 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json(
       {
         success: result.deletedCount > 0,
-        projectId: id,
+        projectId: _id,
       },
       { status: 200 },
     );

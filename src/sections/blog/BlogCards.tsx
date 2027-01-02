@@ -28,7 +28,7 @@ export default function BlogCards({
           }
         });
       },
-      { rootMargin: "-40% 0px -40% 0px", threshold: 0.1 }
+      { rootMargin: "-40% 0px -40% 0px", threshold: 0.1 },
     );
 
     cardRefs.current.forEach((el) => {
@@ -42,8 +42,8 @@ export default function BlogCards({
     <>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-6">
         {blogs.map((item, idx) => {
-          const title = item.titleE || item.title || item.titleB;
-          const href = item._id ? `/blogs/${item._id}` : "/blogs";
+          const title = item.titleE || item.titleB;
+          const href = item.slug ? `/blogs/${item.slug}` : "/blogs";
           const isActive = activeIndex === idx;
 
           return (

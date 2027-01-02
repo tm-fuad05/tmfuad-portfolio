@@ -8,6 +8,7 @@ import { apiClient } from "@/lib/axios";
 import Swal from "sweetalert2";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import ImageUploader from "@/components/shared/ImageUploader";
+import slugify from "slugify";
 
 const MDEditor = dynamic(() => import("@uiw/react-md-editor"), { ssr: false });
 
@@ -94,9 +95,16 @@ export default function PostBlogModal({ isOpen, onClose }: PostBlogModalProps) {
       return;
     }
 
+    const titleE = formData.get("titleE") as string;
+    const titleB = formData.get("titleB") as string;
     const newBlog: BlogItem = {
-      titleE: formData.get("titleE") as string,
-      titleB: formData.get("titleB") as string,
+      titleE,
+      titleB,
+      slug: slugify(titleE, {
+        lower: true,
+        strict: true,
+        trim: true,
+      }),
       image: imageUrl,
       descriptionBangla: descriptionB,
       descriptionEnglish: descriptionE,

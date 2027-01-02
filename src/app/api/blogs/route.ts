@@ -128,6 +128,7 @@ export async function PATCH(req: NextRequest) {
   try {
     const body = await req.json();
     const { _id, ...updatedData } = body;
+    const { slug } = body;
 
     if (!body || !_id) {
       return NextResponse.json(
@@ -162,7 +163,7 @@ export async function PATCH(req: NextRequest) {
     // Clear Cache
     revalidatePath("/");
     revalidatePath("/blogs");
-    revalidatePath(`/blogs/${_id}`);
+    revalidatePath(`/blogs/${slug}`);
 
     return NextResponse.json(
       {
@@ -196,9 +197,9 @@ export async function DELETE(req: NextRequest) {
     );
   }
   try {
-    const { id } = await req.json();
+    const { _id, slug } = await req.json();
 
-    if (!id) {
+    if (!_id) {
       return NextResponse.json(
         {
           success: false,
@@ -208,7 +209,7 @@ export async function DELETE(req: NextRequest) {
       );
     }
 
-    const blogObjectId = new ObjectId(id as string);
+    const blogObjectId = new ObjectId(_id as string);
 
     // ১. প্রথমে ব্লগটি খুঁজে বের করে ক্লাউডিনারি থেকে ছবি ডিলিট করা
     const blogToDelete = await blogCollection.findOne({ _id: blogObjectId });
@@ -224,12 +225,12 @@ export async function DELETE(req: NextRequest) {
     // Clear Cache
     revalidatePath("/");
     revalidatePath("/blogs");
-    revalidatePath(`/blogs/${id}`);
+    revalidatePath(`/blogs/${slug}`);
 
     return NextResponse.json(
       {
         success: result.deletedCount > 0,
-        blogId: id,
+        blogId: _id,
       },
       { status: 200 },
     );

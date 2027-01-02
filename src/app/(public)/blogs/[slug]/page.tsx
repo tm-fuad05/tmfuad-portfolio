@@ -5,15 +5,15 @@ import Footer from "@/layout/Footer";
 import { ArrowLeft } from "lucide-react";
 import BlogContent from "./BlogContent";
 import BlogCards from "@/sections/blog/BlogCards";
-import { getBlogById, getBlogs } from "@/data/blogsData";
+import { getBlogBySlug, getBlogs } from "@/data/blogsData";
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 }) {
-  const { id } = await params;
-  const blog = await getBlogById(id);
+  const { slug } = await params;
+  const blog = await getBlogBySlug(slug);
 
   if (!blog) {
     return { title: "Blog Not Found" };
@@ -28,17 +28,17 @@ export async function generateMetadata({
 export default async function BlogDetails({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 }) {
   const blogs = await getBlogs();
-  const { id } = await params;
-  const blog = await getBlogById(id);
+  const { slug } = await params;
+  const blog = await getBlogBySlug(slug);
 
   if (!blog) {
     notFound();
   }
 
-  const otherBlogs = blogs.filter((b) => b._id !== id).slice(0, 3);
+  const otherBlogs = blogs.filter((b) => b.slug !== slug).slice(0, 3);
   const formattedDate = blog.createdAt
     ? new Date(blog.createdAt).toLocaleDateString("en-US", {
         year: "numeric",

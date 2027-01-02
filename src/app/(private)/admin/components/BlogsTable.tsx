@@ -104,7 +104,7 @@ export default function BlogsTable() {
           >
             <button
               type="button"
-              onClick={() => router.push(`/blogs/${blog._id}`)}
+              onClick={() => router.push(`/blogs/${blog.slug}`)}
               className="block rounded-[16px] overflow-hidden bg-[#151515] cursor-pointer"
             >
               <img

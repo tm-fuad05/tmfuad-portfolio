@@ -28,7 +28,7 @@ export default function BlogCard({ item, index, disabled }: BlogCardProps) {
       {/* 1. Main Background Image */}
       <Image
         src={item.image}
-        alt={item.titleE || item.title || "Blog post thumbnail"}
+        alt={item.titleE || "Blog post thumbnail"}
         fill
         priority
         className="object-cover object-top filter brightness-95 group-hover:brightness-105 group-hover:scale-108 transition-all duration-700 ease-out"
@@ -42,7 +42,7 @@ export default function BlogCard({ item, index, disabled }: BlogCardProps) {
       {/* 3. Bottom Black Gradient Overlay with Title and Action */}
       <div className="relative z-10 pt-20 pb-4 px-5 bg-gradient-to-t from-black via-black/90 to-transparent flex flex-col justify-end space-y-3">
         <h3 className="text-base sm:text-lg font-bold text-white leading-snug line-clamp-2 drop-shadow-md transition-colors duration-300 group-hover:text-primary">
-          {item.titleE || item.title}
+          {item.titleE}
         </h3>
       </div>
 
@@ -57,5 +57,5 @@ export default function BlogCard({ item, index, disabled }: BlogCardProps) {
     return cardContent;
   }
 
-  return <Link href={`/blogs/${item._id}`}>{cardContent}</Link>;
+  return <Link href={`/blogs/${item.slug}`}>{cardContent}</Link>;
 }
